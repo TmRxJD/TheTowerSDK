@@ -54,6 +54,10 @@ export const PAGE_METADATA = {
 		'Chart Datasets · TheTowerSDK',
 		'Build Tower charts and tables from SDK datasets for labs, cards, workshop upgrades, modules and ultimate weapons.'
 	],
+	'/docs/charts/max-costs/': [
+		'Ultimate Weapon Max Costs · TheTowerSDK',
+		'Compare the stone cost of every Ultimate Weapon upgrade, with separate base, UW+ and combined totals.'
+	],
 	'/docs/formatting/': [
 		'Numbers and Duration Formatting · TheTowerSDK',
 		'Format Tower number notation and durations, parse values, and keep display strings separate from calculations.'
