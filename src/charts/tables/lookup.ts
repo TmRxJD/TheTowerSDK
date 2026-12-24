@@ -24,7 +24,7 @@ import type { SharedChartRendererKey } from '../registry/types'
 import { BOT_UPGRADES_DATA, findBotByName, normalizeBotStats } from '../../data'
 import { computeGoldBotDeathWaveRows } from '../datasets/gold-bot-vs-death-wave'
 import { uwPlusUpgradeSections } from '../datasets/uw-plus.data'
-import { uwStoneChartData } from '../../data'
+import { getUwStatMaxLevel, sumUwStatCostsBetween, uwStoneChartData } from '../../data'
 import { buildVaultTreeRows, harmonyTreeNodes, powerTreeNodes } from '../../data'
 import type { SharedChartLookupCell, SharedChartLookupTable } from './types'
 
@@ -233,6 +233,42 @@ function buildUwPlusDataset(): SharedChartTableDataset<Record<string, unknown>> 
   return matrixToDataset('Ultimate Weapons+ Upgrades and Costs', headers, rows)
 }
 
+/** Level zero is the unlock. Identify UW+ by its catalog name even if the stats are reordered. */
+function buildUwMaxCostsDataset(): SharedChartTableDataset<Record<string, unknown>> {
+  const columns = [
+    { key: 'weapon', label: 'Ultimate Weapon' },
+    { key: 'stat1', label: 'Stat 1' }, { key: 'cost1', label: 'Cost 1' },
+    { key: 'stat2', label: 'Stat 2' }, { key: 'cost2', label: 'Cost 2' },
+    { key: 'stat3', label: 'Stat 3' }, { key: 'cost3', label: 'Cost 3' },
+    { key: 'base', label: 'Base total' },
+    { key: 'plusStat', label: 'UW+ stat' }, { key: 'plus', label: 'UW+ total' },
+    { key: 'total', label: 'Combined' },
+  ]
+  // Some names in the UW+ table wrap across two lines.
+  const plusByWeapon = new Map(uwPlusUpgradeSections.flatMap(section =>
+    section.upgrades.map(upgrade => [upgrade.name.replace(/\s+/g, ' '), upgrade.next.replace(/\s+/g, ' ')] as const),
+  ))
+  const rows = Object.entries(uwStoneChartData).map(([id, weapon]) => {
+    const plusStat = plusByWeapon.get(weapon.name)
+    const upgrade = weapon.stats.find(stat => stat.name === plusStat)
+    const stats = weapon.stats.filter(stat => stat !== upgrade)
+    if (!upgrade || stats.length !== 3) throw new Error(`Incomplete UW cost data for ${weapon.name}`)
+
+    const [cost1, cost2, cost3, plus] = [...stats, upgrade].map(stat =>
+      sumUwStatCostsBetween(stat, 0, getUwStatMaxLevel(stat)),
+    )
+    const base = cost1 + cost2 + cost3
+    return {
+      id, weapon: weapon.name, stat1: stats[0].name, cost1, stat2: stats[1].name, cost2,
+      stat3: stats[2].name, cost3, base, plusStat: upgrade.name, plus, total: base + plus,
+    }
+  })
+  const base = rows.reduce((sum, row) => sum + row.base, 0)
+  const plus = rows.reduce((sum, row) => sum + row.plus, 0)
+  const total = { id: 'total', weapon: 'All weapons', base, plus, total: base + plus }
+  return { title: 'Max Costs', columns, rows: [...rows, total] }
+}
+
 function buildUwStoneCostsDataset(args: readonly string[]): SharedChartTableDataset<Record<string, unknown>> | null {
   const weaponKey = resolveUwStoneWeaponKey(String(args[0] ?? ''))
   if (!weaponKey) return null
@@ -323,6 +359,7 @@ const dynamicRendererDatasetResolvers: Partial<Record<
 >> = {
   'harmony-tree-upgrades': () => matrixToDataset('Harmony Tree Upgrades & Costs', ['Node', 'Upgrade', 'Keys', 'Prerequisites'], buildVaultTreeRows(harmonyTreeNodes)),
   'power-tree-upgrades': () => matrixToDataset('Power Tree Upgrades & Costs', ['Node', 'Upgrade', 'Keys', 'Prerequisites'], buildVaultTreeRows(powerTreeNodes)),
+  'uw-max-costs': () => buildUwMaxCostsDataset(),
   'uw-plus-upgrades': () => buildUwPlusDataset(),
   'uw-stone-costs': args => buildUwStoneCostsDataset(args),
   'elite-spawn-chance': () => buildEliteSpawnChanceDataset(),

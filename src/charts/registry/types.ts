@@ -49,6 +49,7 @@ export type SharedChartRendererKey =
   | 'pf-util-disso-multiplier'
   | 'power-tree-upgrades'
   | 'recovery-package-drop-rates'
+  | 'uw-max-costs'
   | 'uw-plus-upgrades'
   | 'uw-stone-costs'
   | 'wave-accelerator-spawn-rates'
