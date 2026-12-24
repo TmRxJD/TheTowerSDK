@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.14.3
+
+- Add the Max Costs chart for all Ultimate Weapons. It lists each stat and separates base and UW+ upgrade stones from unlocks and labs.
+
 ## 0.14.2
 
 - Add v30 data for the Dome, perk presets and Vault upgrades, and update the Effective Paths planner to workbook v5.13.02.04.
