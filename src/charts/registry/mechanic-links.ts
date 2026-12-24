@@ -37,6 +37,7 @@ export const CHART_MECHANIC_LINKS: Readonly<
   'power-tree-upgrades': ['vault.powerTree', 'vault', 'currency.key'],
 
   'uw-plus-upgrades': ['ultimateWeaponPlus', 'ultimateWeapon'],
+  'uw-max-costs': ['ultimateWeapon', 'ultimateWeaponPlus'],
   'uw-stone-costs': ['ultimateWeapon', 'ultimateWeaponPlus'],
 
   'gt-combo-relative-income': ['ultimateWeaponPlus.goldenCombo', 'coinsPerKill'],

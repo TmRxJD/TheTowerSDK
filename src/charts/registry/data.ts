@@ -57,6 +57,14 @@ export const SHARED_CHART_REGISTRY: readonly SharedChartDefinition[] = [
     creatorCredit: "@kosmirionepos",
   },
   {
+    pathId: "ultimate-weapons:stone-costs:max-costs",
+    rendererKey: "uw-max-costs",
+    title: "Max Costs",
+    description: "Stones to max every Ultimate Weapon stat, with base, UW+ and combined totals. Excludes unlocks and labs.",
+    fileName: "uw-max-costs.png",
+    colorHex: "#4dd0e1",
+  },
+  {
     pathId: "ultimate-weapons:stone-costs:chain-lightning",
     rendererKey: "uw-stone-costs",
     title: "Ultimate Weapon Stone Costs: Chain Lightning",
