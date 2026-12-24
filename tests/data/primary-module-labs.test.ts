@@ -9,11 +9,11 @@ import {
   isLabUnlockedAt,
 } from '../../src/data'
 
-describe('29.1 primary-module labs', () => {
-  it('includes the active five-level Card Presets ladder', () => {
-    expect(findLabResearchByIndex(40)?.levelMax).toBe(5)
+describe('v30 primary-module labs', () => {
+  it('keeps the five Card Presets levels and adds the Perk Presets unlock', () => {
+    expect(findLabResearchByIndex(40)?.levelMax).toBe(6)
     const levels = LAB_CATALOG.find(row => row.slug === 'card_presets')!.levels
-    expect(levels).toHaveLength(5)
+    expect(levels).toHaveLength(6)
     expect(levels[0]).toEqual({ level: 1, duration: '13:53:20', cost: 350000 })
     expect(levels[4]).toEqual({ level: 5, duration: '14d 0h 0m', cost: 35000000000000 })
   })
@@ -37,6 +37,10 @@ describe('29.1 primary-module labs', () => {
     expect(findLabResearchCategory(index, name, null)).toBe('Modules')
     const lab = LAB_CATALOG.find(row => row.slug === slug)!
     expect(lab.levels).toHaveLength(30)
+    // Build 1320 uses binary32 powf before widening the coin factor to binary64.
+    expect(lab.levels.map(row => row.cost)).toEqual(
+      Array.from({ length: 30 }, (_, storedLevel) => 1e20 * Math.fround(1.5 ** storedLevel)),
+    )
     expect(lab.levels[0]).toEqual({ level: 1, cost: 1e20, duration: '16d 16h 0m' })
     expect(lab.levels[29]).toEqual({ level: 30, cost: 1.278340390625e25, duration: '500d 0h 0m' })
     expect(isLabUnlockedAt(name, 23, 499)).toBe(false)

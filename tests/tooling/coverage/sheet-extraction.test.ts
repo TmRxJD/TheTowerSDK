@@ -1,9 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import fs from 'node:fs'
-import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 import inventory from '../../../tooling/coverage/data/sheet-extraction.v1.json'
-import { PACKAGE_ROOT, SRC as SRC_ROOT } from '../../helpers/paths'
+import { scanModelledSheetFunctions } from '../../../tooling/coverage/scan-modelled-sheet-functions.mjs'
 
 /**
  * The extraction denominator, asserted.
@@ -13,7 +10,7 @@ import { PACKAGE_ROOT, SRC as SRC_ROOT } from '../../helpers/paths'
  * so "the tests are green" read as "the port is verified" for six turns of
  * symptom-chasing. See docs/ACS_GUARDRAIL_FEEDBACK_2026-08-BATCH14.md.
  *
- * This holds the port to a whole-workbook scan: 30 tabs, 203,671 non-empty
+ * This holds the port to the historical v5.09.03 whole-workbook scan: 30 tabs, 203,671 non-empty
  * cells, 98,783 formulas, and the dependency graph rooted at every path tab's
  * answer cell. It cannot re-read the sheet -- that needs a service account --
  * so it asserts the two things that CAN drift without anyone noticing:
@@ -22,7 +19,10 @@ import { PACKAGE_ROOT, SRC as SRC_ROOT } from '../../helpers/paths'
  *   2. the set the port does NOT model is exactly the recorded set, so both
  *      modelling one and the sheet growing a new one fail here.
  *
- * Regenerate after a sheet version bump:
+ * Keep the SDK coverage annotation current on the pinned historical scan:
+ *   node scripts/effective-paths/emit-extraction-inventory.mjs --refresh-modelled
+ *
+ * A different workbook snapshot requires new source inputs:
  *
  *   node scripts/effective-paths/dump-whole-sheet.mjs canonical.json
  *   EPATHS_RENDER=UNFORMATTED_VALUE node scripts/effective-paths/dump-whole-sheet.mjs values.json
@@ -32,42 +32,13 @@ import { PACKAGE_ROOT, SRC as SRC_ROOT } from '../../helpers/paths'
  *     canonical.json values.json templates.json graph.json
  */
 
-const MECHANICS = path.join(SRC_ROOT, 'mechanics')
-const DATA = path.join(SRC_ROOT, 'data')
-
-function sourceText(): string {
-  const chunks: string[] = []
-  const walk = (dir: string) => {
-    let entries: fs.Dirent[]
-    try { entries = fs.readdirSync(dir, { withFileTypes: true }) } catch { return }
-    for (const e of entries) {
-      const p = path.join(dir, e.name)
-      if (e.isDirectory()) { walk(p); continue }
-      // Tests excluded, matching the emitter. A name listed in a test is not
-      // a modelled function; counting it as one makes this file's own
-      // assertions erase the gap they exist to measure.
-      if (/\.test\.[cm]?tsx?$/.test(e.name)) continue
-      if (/\.(ts|mjs)$/.test(e.name)) chunks.push(fs.readFileSync(p, 'utf8'))
-    }
-  }
-  walk(MECHANICS)
-  walk(DATA)
-  /*
-   * The tooling too. The port's modelling of the sheet is split between shipped mechanics and the
-   * graph tooling, and when that tooling moved out of `src/mechanics` this scan stopped seeing
-   * seven symbols it had always seen — reporting them as "not modelled" rather than as "not
-   * found", which is the same number arrived at for the opposite reason.
-   */
-  walk(path.join(PACKAGE_ROOT, 'tooling'))
-  return chunks.join('\n')
-}
-
-const SRC = sourceText()
+const SRC = scanModelledSheetFunctions()
 
 describe('the sheet extraction denominator', () => {
   it('records a whole-workbook scan, not a sample', () => {
     // Every tab, not just the eleven path tabs -- a formula on a data tab that
     // nobody reads is still a formula somebody could start reading.
+    expect(inventory.title).toBe('Effective Paths v5.09.03')
     expect(inventory.counts.tabs).toBe(30)
     expect(inventory.counts.formulaCells).toBe(98783)
     expect(inventory.counts.nonEmptyCells).toBe(203671)
@@ -140,7 +111,12 @@ describe('the sheet extraction denominator', () => {
      * 131 -> 133 on 2026-08-30: the v29 EP work wired the UW+ cost horizon —
      * EP_NEXT_UWP_COST_OFFSET (and EP_NEXT_UWP_COST) are now named in edamage-plan.
      */
-    expect(inventory.counts.modelledFunctions).toBe(133)
+    // The v5.13.02.01 planner port added modulePresetCoinsInvested, which
+    // implements the eight-slot aggregate used by eEcon AO29 and AP29.
+    expect(inventory.functions.find(entry => entry.name === 'MOD_TOTAL_COINS_INVESTED'))
+      .toEqual({ name: 'MOD_TOTAL_COINS_INVESTED', uses: 2, modelled: true })
+    expect(inventory.counts.modelledFunctions).toBe(134)
+    expect(inventory.counts.unmodelledInert).toBe(1)
   })
 
   it('has an exact list of what it does NOT model', () => {

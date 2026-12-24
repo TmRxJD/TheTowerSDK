@@ -6,7 +6,7 @@ Reading and writing numbers in the game’s notation ladder.
 
 | File | Purpose | Exports |
 |---|---|---|
-| `compute.ts` | — | unitMultipliers, MAX_DISPLAY_DECIMALS, roundToDisplayPrecision, stripInsignificantDecimalZeros (+23 more) |
+| `compute.ts` | — | compactExactScientificNotation, unitMultipliers, MAX_DISPLAY_DECIMALS, roundToDisplayPrecision (+24 more) |
 | `index.ts` | Reading and writing numbers the way the game writes them. | — |
 | `types.ts` | The vocabulary of number formatting. | DecimalPreference, FormatMode, SmallNumberStrategy, FormatNumberForDisplayOptions (+5 more) |
 

@@ -56,13 +56,13 @@ describe('perma and quantity never apply to the same weapon', () => {
       .toEqual(WEAPONS.filter(w => has(w, 'Quantity')).sort())
   })
 
-  it('partitions all nine weapons between the two sets', () => {
+  it('leaves The Dome outside both target sets', () => {
     expect(BUILD_TARGET_PERMA_AND_QUANTITY_ARE_DISJOINT).toBe(true)
     const overlap = BUILD_TARGET_PERMA_WEAPONS
       .filter(w => BUILD_TARGET_QUANTITY_WEAPONS.includes(w))
     expect(overlap).toEqual([])
-    expect(BUILD_TARGET_PERMA_WEAPONS.length + BUILD_TARGET_QUANTITY_WEAPONS.length)
-      .toBe(WEAPONS.length)
+    expect(WEAPONS.filter(weapon => !BUILD_TARGET_PERMA_WEAPONS.includes(weapon) && !BUILD_TARGET_QUANTITY_WEAPONS.includes(weapon)))
+      .toEqual(['The Dome'])
   })
 
   it('makes a compound like PDW3 unsatisfiable, which is the point', () => {

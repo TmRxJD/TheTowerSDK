@@ -456,6 +456,24 @@ export const MODULE_SUBSTATS_CLUSTER = [
     'category': 'Core',
     'label': 'Spotlight Quantity',
   },
+  {
+    'cluster': 'TheDome_Block',
+    'clusterValue': 75,
+    'category': 'Core',
+    'label': 'The Dome - Block',
+  },
+  {
+    'cluster': 'TheDome_Amplification',
+    'clusterValue': 76,
+    'category': 'Core',
+    'label': 'The Dome - Amplification',
+  },
+  {
+    'cluster': 'TheDome_Cooldown',
+    'clusterValue': 77,
+    'category': 'Core',
+    'label': 'The Dome - Cooldown',
+  },
 ] as const
 
 export const MODULE_EFFECT_RARITY_ROWS = [

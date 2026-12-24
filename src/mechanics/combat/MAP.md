@@ -17,6 +17,7 @@ What the tower does to enemies — damage, its multipliers, and every on-hit eff
 | `damage-redux-wave-stats.ts` | — | getDamageReduxBasicWaveStats |
 | `damage.ts` | — | abilityDamage |
 | `distances.ts` | Enemy↔tower distance cache. | computeEnemyDistances, isEnemyInNormalFireRange, isEnemyInMultishotRange, blackHoleRangeLineDistance |
+| `dome.ts` | The Dome's effective stats and active damage multiplier, from the released v30 getters. | computeTheDome, theDomeStacksAfterReset |
 | `golden-combo.ts` | Golden Combo (GT+) cash and coin payouts. | GOLDEN_COMBO_BENEFIT_INDEX, GOLDEN_COMBO_MIN_BENEFIT_LENGTH, goldenComboMultiplier, goldenComboPayout (+3 more) |
 | `impetus.ts` | Impetus damage multiplier — `BonusDamageFromImpetus`. | IMPETUS_STAT_MULT_BY_TIER, impetusDistanceTierBase, impetusStatTierMultiplier, bonusDamageFromImpetus (+1 more) |
 | `index.ts` | Combat: | — |
@@ -31,7 +32,7 @@ What the tower does to enemies — damage, its multipliers, and every on-hit eff
 | `thorns.ts` | — | towerThornsFraction, THORN_DAMAGE_SCALE, THORN_LAB_INDEX, THORN_MODULE_BENEFIT_SLOT (+2 more) |
 | `tower-fire.ts` | Tower fire: | towerFireInRange, towerFireRapidFireEligible |
 | `tower-range.ts` | Tower range stat — `CalculateMaxRangeAndSetRadius`. | rangeSoftCap, computeMaxDistance, getOutOfRoundMaxDistance, RANGE_INDICES (+1 more) |
-| `types.ts` | The types `mechanics/combat/` exports, in one place — so a neighbouring module finds the shape it needs here instead of declaring its own under a second name. | EnemyCcTimers, DamageReductionStatDelta, DamageReductionStatAccumulator, DamageReductionInput (+49 more) |
+| `types.ts` | The types `mechanics/combat/` exports, in one place — so a neighbouring module finds the shape it needs here instead of declaring its own under a second name. | EnemyCcTimers, DamageReductionStatDelta, DamageReductionStatAccumulator, DamageReductionInput (+51 more) |
 | `ultimates.ts` | Ultimate weapon hit damage — the part every ultimate weapon shares. | ultimateModuleMultiplier, applyUltimateAbsorbPool, lightningDamageWithStack, nextLightningHitCount (+1 more) |
 | `uw-stat-values.ts` | Ultimate weapon stat values, read off the stone chart. | findUwChartKeyFromWeaponName, computeDefaultUwStatStoneLevel, findUwStatSpec, parseUwStatNumericValue (+2 more) |
 | `wildfire.ts` | Wildfire: | getWildfireDuration, getWildfireAmplification |

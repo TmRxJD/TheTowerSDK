@@ -604,7 +604,7 @@ export const WORKSHOP_ENHANCEMENT_IMPORT_CATALOG = [
   },
 ] as const
 
-/** Save ultimateWeaponLevel slot order (9 slots × 3 base stats). */
+/** Save ultimateWeaponLevel slot order (three base stats for each weapon). */
 export const ULTIMATE_WEAPON_IMPORT_CATALOG = [
   {
     'index': 0,
@@ -743,6 +743,22 @@ export const ULTIMATE_WEAPON_IMPORT_CATALOG = [
     // HARD: UltimateWeaponPlusStats.LightRangeBonus cctor length 20 → max index 19
     // (stones.ts Light Range already 0..19; was stale at 14).
     'plusMaxLevel': 19,
+    'saveFields': {
+      'level': 'ultimateWeaponLevel',
+      'unlocked': 'ultimateWeaponUnlocked',
+      'active': 'ultimateWeaponOn',
+      'plusLevel': 'ultimateWeaponPlusLevel',
+      'plusUnlocked': 'ultimateWeaponPlusUnlocked',
+      'plusOn': 'ultimateWeaponPlusOn',
+    },
+  },
+  {
+    'index': 9,
+    'name': 'The Dome',
+    'plusName': 'Preservation',
+    'upgradeNames': 'Block',
+    'maxLevel': 35,
+    'plusMaxLevel': 10,
     'saveFields': {
       'level': 'ultimateWeaponLevel',
       'unlocked': 'ultimateWeaponUnlocked',

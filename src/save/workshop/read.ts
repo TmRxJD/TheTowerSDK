@@ -12,6 +12,7 @@ import {
   coerceSaveNumber,
   readSaveBoolean,
   readSaveEnumValue,
+  readSaveListItems,
   toNumberArray,
 } from '../access/values'
 import { listWorkshopCatalogRows } from '../catalogs'
@@ -37,6 +38,7 @@ export const WORKSHOP_SAVE_PRESET_DEFENSE_ENHANCEMENT_KEY = 'presetEnhancementDe
 export const WORKSHOP_SAVE_PRESET_UTILITY_ENHANCEMENT_KEY = 'presetEnhancementUtilityLevel'
 
 export const WORKSHOP_PRESET_COUNT = 5
+const WORKSHOP_PRESET_ROW_WIDTH = 20
 
 function readSaveField(root: Record<string, unknown>, key: string): unknown {
   return root[key] ?? null
@@ -156,6 +158,19 @@ export function normalizePresetLevelMatrix(raw: unknown): number[][] {
   return [toNumberArray(raw)]
 }
 
+function readWorkshopPresetLevelMatrix(raw: unknown): unknown[][] {
+  const values = readSaveListItems(raw)
+  // The official export flattens five 20-cell rows, including padding.
+  if (values.length !== WORKSHOP_PRESET_COUNT * WORKSHOP_PRESET_ROW_WIDTH || Array.isArray(values[0])) {
+    return normalizePresetLevelMatrix(values)
+  }
+
+  return Array.from({ length: WORKSHOP_PRESET_COUNT }, (_, index) => {
+    const start = index * WORKSHOP_PRESET_ROW_WIDTH
+    return values.slice(start, start + WORKSHOP_PRESET_ROW_WIDTH)
+  })
+}
+
 export function mapLevelArrayToRecord(keys: readonly string[], values: unknown[]): Record<string, number> {
   const result: Record<string, number> = {}
   const length = Math.min(keys.length, values.length)
@@ -226,12 +241,12 @@ function buildPresetSnapshots(root: Record<string, unknown>, warnings: string[])
   const order = workshopStatOrder()
   const enhancementOrder = enhancementStatOrder()
 
-  const attackMatrix = normalizePresetLevelMatrix(root[WORKSHOP_SAVE_PRESET_ATTACK_LEVELS_KEY])
-  const defenseMatrix = normalizePresetLevelMatrix(root[WORKSHOP_SAVE_PRESET_DEFENSE_LEVELS_KEY])
-  const utilityMatrix = normalizePresetLevelMatrix(root[WORKSHOP_SAVE_PRESET_UTILITY_LEVELS_KEY])
-  const enhancementAttackMatrix = normalizePresetLevelMatrix(root[WORKSHOP_SAVE_PRESET_ATTACK_ENHANCEMENT_KEY])
-  const enhancementDefenseMatrix = normalizePresetLevelMatrix(root[WORKSHOP_SAVE_PRESET_DEFENSE_ENHANCEMENT_KEY])
-  const enhancementUtilityMatrix = normalizePresetLevelMatrix(root[WORKSHOP_SAVE_PRESET_UTILITY_ENHANCEMENT_KEY])
+  const attackMatrix = readWorkshopPresetLevelMatrix(root[WORKSHOP_SAVE_PRESET_ATTACK_LEVELS_KEY])
+  const defenseMatrix = readWorkshopPresetLevelMatrix(root[WORKSHOP_SAVE_PRESET_DEFENSE_LEVELS_KEY])
+  const utilityMatrix = readWorkshopPresetLevelMatrix(root[WORKSHOP_SAVE_PRESET_UTILITY_LEVELS_KEY])
+  const enhancementAttackMatrix = readWorkshopPresetLevelMatrix(root[WORKSHOP_SAVE_PRESET_ATTACK_ENHANCEMENT_KEY])
+  const enhancementDefenseMatrix = readWorkshopPresetLevelMatrix(root[WORKSHOP_SAVE_PRESET_DEFENSE_ENHANCEMENT_KEY])
+  const enhancementUtilityMatrix = readWorkshopPresetLevelMatrix(root[WORKSHOP_SAVE_PRESET_UTILITY_ENHANCEMENT_KEY])
 
   const presetCount = Math.max(
     attackMatrix.length,
@@ -276,7 +291,7 @@ export function readWorkshopFromSaveRoot(parsedRoot: unknown): WorkshopSaveExtra
 
   const presetNamesRaw = root.workshopPresetName
   const presetNames = Array.isArray(presetNamesRaw)
-    ? presetNamesRaw.map(item => String(item ?? '').trim()).filter(Boolean)
+    ? presetNamesRaw.map(item => String(item ?? '').trim())
     : []
 
   const active = buildActiveSnapshot(root, warnings)

@@ -110,7 +110,9 @@ describe('a perk name states its own value, and the game agrees', () => {
 
   it('matches every maxLevel, which was previously wiki-validated only', () => {
     for (const row of PERK_IMPORT_CATALOG) {
-      const actual = (V283_PERK_MAX_LEVEL as Record<string, number>)[String(row.index)]
+      const actual = row.index === 29
+        ? 1 // build 1320 perkMaxLevel[29]
+        : (V283_PERK_MAX_LEVEL as Record<string, number>)[String(row.index)]
       expect(actual, `no game maxLevel for perk ${row.index}`).toBeDefined()
       expect(row.maxLevel, `${row.index} "${row.name}"`).toBe(actual)
     }

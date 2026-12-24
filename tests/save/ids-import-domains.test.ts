@@ -29,7 +29,7 @@ describe('the catalog field the adapter refuses to trust', () => {
    */
   it('still carries one name per weapon where three are needed', () => {
     const rows = listUltimateWeaponCatalogRows() as Array<Record<string, unknown>>
-    expect(rows.length, 'the catalog is empty — this proves nothing').toBe(9)
+    expect(rows.length, 'the catalog is empty — this proves nothing').toBe(10)
 
     for (const row of rows) {
       const names = row.upgradeNames

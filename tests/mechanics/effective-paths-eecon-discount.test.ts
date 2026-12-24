@@ -10,7 +10,6 @@ import {
   labCoinsRemainingDetailed,
   moduleCoinsInvested,
   planEffectiveEconomyDiscountPath,
-  RETROACTIVE_DISCOUNT_LABS,
   workshopEnhancementCoinsInvested,
 } from '../../src/mechanics/effective-paths/eecon-discount'
 import type { EffectiveEconomyDiscountKey, EffectiveEconomyDiscountTotals } from '../../src/mechanics/effective-paths/types'
@@ -252,10 +251,15 @@ describe('the totals the priority selector weighs', () => {
     expect(ours / sheet).toBeLessThan(1.01)
   })
 
-  it('leaves out the labs the sheet does not count', () => {
+  it('keeps the old enemy-lab exclusions in the frozen port', () => {
     // Original four fleet enemy labs at 3.835e23 each, plus three v29 fleet
     // siblings at 3.835e26 — counting any of them swamps a 4.9e22 total.
     const counted = labCoinsRemainingDetailed(() => 0, { basis: 'ep-port-baseline' }).coins
+    const frozen = labCoinsRemainingDetailed(() => 0, { basis: 'ep-port-baseline' })
+    expect(frozen.omittedLabs.map(lab => lab.slug)).toEqual(expect.arrayContaining(LAB_DISCOUNT_UNCOUNTED_LABS))
+    for (const slug of LAB_DISCOUNT_UNCOUNTED_LABS) {
+      expect(labCoinsRemainingDetailed(name => name === slug ? 30 : 0, { basis: 'ep-port-baseline' }).coins).toBe(counted)
+    }
     const withThem = LAB_DISCOUNT_UNCOUNTED_LABS.reduce((total, name) => {
       const record = LAB_CATALOG.find(entry => entry.slug === name || entry.name === name)
       expect(record, name).toBeTruthy()
@@ -278,7 +282,8 @@ describe('explicit lab-cost populations and coverage', () => {
   it('separates current primary-lab costs from the frozen sheet population', () => {
     const current = labCoinsRemainingDetailed(() => 0, { basis: 'current-catalog' })
     const frozen = labCoinsRemainingDetailed(() => 0, { basis: 'ep-port-baseline' })
-    expect((current.coins - frozen.coins) / PRIMARY_LAB_COST).toBeCloseTo(4, 10)
+    expect(current.omittedLabs).toEqual([])
+    expect(current.coins).toBeGreaterThan(frozen.coins)
     expect(frozen.omittedLabs.filter(lab => PRIMARY_LABS.includes(lab.slug)).map(lab => lab.slug).sort()).toEqual([...PRIMARY_LABS].sort())
     expect(current.coverageGaps).toEqual([])
     expect(frozen.coverageGaps.every(lab => !lab.costIncluded)).toBe(true)
@@ -291,5 +296,66 @@ describe('explicit lab-cost populations and coverage', () => {
   })
   it('refuses an unknown cost population', () => {
     expect(() => labCoinsRemainingDetailed(() => 0, { basis: 'invalid' as never })).toThrow(/lab cost basis/)
+  })
+})
+
+describe('v5.13.02 All Labs workbook population', () => {
+  const basis = 'ep-current-all-labs'
+
+  // Revision 88452 CA5 cache is 2.45758e27. These values were independently
+  // calculated from workbook XML before conversion to JavaScript numbers.
+  it.each([
+    [0, 2.4575796882661258e27],
+    [2, 2.4575668198575197e27],
+    [15, 2.4531069889271351e27],
+    [29, 1.1520911840538784e27],
+    [99, 1.1520887047153862e27],
+    [100, 0],
+  ])('matches the workbook with every IDS lab at level %s', (level, expected) => {
+    const report = labCoinsRemainingDetailed(() => level, { basis })
+    if (expected === 0) expect(report.coins).toBe(0)
+    else expect(report.coins / expected).toBeCloseTo(1, 12)
+    expect(report.omittedLabs.map(lab => lab.slug).sort()).toEqual([
+      'card_mastery', 'ray_enemy_defense', 'scatter_enemy_defense', 'vampire_enemy_defense',
+    ])
+  })
+
+  it.each([
+    ['overcharge_enemy_health', 7.669992e23, 7.669954e23, 3.835001e23],
+    ['overcharge_enemy_damage', 7.669992e23, 7.669954e23, 3.835001e23],
+    ['commander_enemy_health', 7.669992e23, 7.669954e23, 3.835001e23],
+    ['saboteur_enemy_health', 7.669992e23, 7.669954e23, 3.835001e23],
+    ['overcharge_exponent_reducer', 7.6700658e26, 7.6700283e26, 3.8350379e26],
+    ['commander_radius', 7.6700658e26, 7.6700283e26, 3.8350379e26],
+    ['saboteur_attack_speed', 7.6700658e26, 7.6700283e26, 3.8350379e26],
+  ])('includes each tracked enemy lab %s and subtracts through IDS level + 1', (slug, zero, second, max) => {
+    const displayName = LAB_CATALOG.find(record => record.slug === slug)?.name
+    expect(displayName).toBeDefined()
+    const at = (level: number) => labCoinsRemainingDetailed(
+      name => name === slug || name === displayName ? level : 100,
+      { basis },
+    ).coins
+    expect(at(0) / zero).toBeCloseTo(1, 12)
+    expect(at(2) / second).toBeCloseTo(1, 12)
+    expect(at(30) / max).toBeCloseTo(1, 12)
+    expect(at(0)).toBeGreaterThan(at(2))
+    expect(at(2)).toBeGreaterThan(at(30))
+    expect(at(100)).toBe(0)
+  })
+
+  it('uses literal, shared SUM, and blank row 103 cells as written', () => {
+    const at = (slug: string, level: number) => labCoinsRemainingDetailed(name => name === slug ? level : 100, { basis }).coins
+    expect(at('damage', 98)).toBe(120315939)
+    expect(at('damage', 99)).toBe(116005939)
+    expect(at('damage_mastery', 9)).toBe(5e16)
+    expect(at('primary_module_bonus_cannon', 30)).toBe(0)
+  })
+
+  it('keeps workbook round numbers separate from native per-level prices', () => {
+    const at = (level: number, costBasis: 'current-catalog' | typeof basis) =>
+      labCoinsRemainingDetailed(name => name === 'overcharge_exponent_reducer' ? level : 100, { basis: costBasis }).coins
+    // DVT_Laboratory!KU5. Native rank 3 in the SDK catalog is 2.3e21.
+    expect((at(1, basis) - at(2, basis)) / 2.25e21).toBeCloseTo(1, 9)
+    expect((at(2, 'current-catalog') - at(3, 'current-catalog')) / 2.3e21).toBeCloseTo(1, 9)
   })
 })

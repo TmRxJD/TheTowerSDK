@@ -77,13 +77,9 @@ export const BUILD_TARGET_PERMA_WEAPONS: readonly string[] = WEAPON_NAMES
 export const BUILD_TARGET_QUANTITY_WEAPONS: readonly string[] = weaponsWith('Quantity')
 
 /**
- * The two sets are exact complements, which makes one shorthand impossible.
- *
- * Every weapon that can be perma has no Quantity stat, and every weapon with a
- * Quantity stat is missing Duration, Cooldown or both. Four and five, disjoint,
- * covering all nine. So no weapon supports a perma target and a quantity target
- * at once, and a compound like `PDW3` is not merely unusual — it asks for two
- * things that cannot both hold of Death Wave.
+ * Perma and Quantity are disjoint target sets. The Dome has neither a Duration nor
+ * a Quantity stat, so it belongs to neither set. A compound like `PDW3` asks
+ * for two things that cannot both hold of Death Wave.
  *
  * This is not a rule the community states. It falls out of the stat tables, and
  * it is the kind of thing a shorthand parser will happily accept and then
@@ -91,8 +87,6 @@ export const BUILD_TARGET_QUANTITY_WEAPONS: readonly string[] = weaponsWith('Qua
  */
 export const BUILD_TARGET_PERMA_AND_QUANTITY_ARE_DISJOINT
   = BUILD_TARGET_PERMA_WEAPONS.every(weapon => !BUILD_TARGET_QUANTITY_WEAPONS.includes(weapon))
-    && BUILD_TARGET_PERMA_WEAPONS.length + BUILD_TARGET_QUANTITY_WEAPONS.length
-      === WEAPON_NAMES.length
 
 /**
  * The shorthand grammar, so an unseen combination still parses.
@@ -113,6 +107,7 @@ export const BUILD_TARGET_GRAMMAR = {
     SM: 'Smart Missiles',
     CL: 'Chain Lightning',
     ILM: 'Inner Land Mines',
+    TD: 'The Dome',
   },
   quantitySuffix: 'a digit — the Quantity stat breakpoint, e.g. DW3 is Death Wave quantity 3',
   percentSuffix: 'a percentage — a stat threshold, e.g. CF75 is Chrono Field 75% slow',

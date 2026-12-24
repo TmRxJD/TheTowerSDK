@@ -10,6 +10,7 @@ Which formulas are covered, and by what.
 | `ep-citations.ts` | Scan the Effective Paths modules for Tab!Cell citations (same rules as the cell-ref pin test). | EP_SHEET_TABS, EpCellCitation, listEffectivePathsSourceFiles, collectEpPlannerCellCitations (+1 more) |
 | `index.ts` | — | — |
 | `oracle-links.ts` | Which source modules the knowledge oracle actually says something about. | oracleNodesBySymbol, sourceModulesIn, oracleLinksByModule, oracleLinksForMechanics (+2 more) |
+| `scan-modelled-sheet-functions.mjs` | Scan the SDK implementation and tooling for workbook function names. | scanModelledSheetFunctions |
 | `schema.ts` | — | CoverageStatusSchema, CoverageStatus, CoverageSurfaceSchema, CoverageSurface (+8 more) |
 
 [← tooling](../MAP.md) · [← the package](../../MAP.md)

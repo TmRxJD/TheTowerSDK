@@ -7,6 +7,7 @@ Effective Paths: the cheapest route to a damage, economy or survivability target
 | File | Purpose | Exports |
 |---|---|---|
 | `aliases.ts` | Effective Paths — the alias registry. | EFFECTIVE_PATHS_ALIASES, findEffectivePathsAlias, getEffectivePathsAlias, getEffectivePathsAliasesByDomain |
+| `assist-breakpoint.ts` | Workbook EPP_NEXT_BREAKPOINT_LEVEL and EPP_ASSIST_SUBSTAT_BEST_ROI. | quoteAssistSubstatUpgrade |
 | `assist-efficiency.ts` | Effective Paths — assist module efficiency, settled. | ASSIST_MULTIPLIER_MAX_STONE_LEVEL, ASSIST_SUBSTAT_MAX_STONE_LEVEL, ASSIST_LAB_MAX_LEVEL, ASSIST_MULTIPLIER_MAX_EFFICIENCY (+5 more) |
 | `coin-costs.ts` | Effective Paths — the coin costs beyond workshop enhancements. | CARD_MASTERY_MAX_LEVEL, MODULE_COIN_PATH_MIN_LEVEL, MODULE_COIN_PATH_MAX_LEVEL, cardMasteryCoinCost (+3 more) |
 | `credits.ts` | Attribution for the Effective Paths formulas. | EFFECTIVE_PATHS_AUTHORS, EFFECTIVE_PATHS_MAINTAINERS, EFFECTIVE_PATHS_CONTRIBUTORS, EFFECTIVE_PATHS_SOURCE (+5 more) |
@@ -25,16 +26,20 @@ Effective Paths: the cheapest route to a damage, economy or survivability target
 | `edamage-lab-targets.ts` | eDamage lab Current/Target/Max table (`BB5:BE50`) → planner `targetLevels`. | EDAMAGE_LAB_LEVEL_TABLE_NAMES, edamageLabTargetLevelsFromSheet |
 | `edamage-levels.ts` | Effective Paths — the levels the eDamage paths buy. | ZERO_EFFECTIVE_DAMAGE_LEVELS, SHARED_ASSIST_LEVEL_KEYS, SharedAssistLevelKey, assistCapacityLevels |
 | `edamage-model.ts` | Effective Paths — the eDamage composition. | amplifyBotDamageFactors, bulletDamageMultiplier, chronoFieldSlow, chronoFieldPlusSlow (+3 more) |
-| `edamage-plan.ts` | Effective Paths — planning an eDamage path. | DAMAGE_PLAN_VARIANTS, WORKSHOP_ENHANCEMENTS_LAB, EFFECTIVE_DAMAGE_UPGRADES, planEffectiveDamagePath |
+| `edamage-plan.ts` | Effective Paths — planning an eDamage path. | DAMAGE_PLAN_VARIANTS, planEffectiveDamagePath, EFFECTIVE_DAMAGE_UPGRADES, WORKSHOP_ENHANCEMENTS_LAB |
+| `edamage-registration.ts` | Ordered candidate registration for each Effective Damage path. | WORKSHOP_ENHANCEMENTS_LAB, MODULE_CANDIDATES, ASSIST_STONE_KINDS, EFFECTIVE_DAMAGE_UPGRADES (+5 more) |
 | `edamage-schema.ts` | Effective Paths — the damage model's input contract. | effectiveDamageConfigSchema, effectiveDamageLevelsSchema, checkEffectiveDamageInputs, assertEffectiveDamageInputs |
+| `eecon-assist-rarity.ts` | Current eEcon Stones EF:EH unique-assist rarity gates and lookahead. | ECONOMY_ASSIST_MAX_RARITY, economyAssistRarity, currentEconomyAssistRarity, economyAssistRarityStepCost (+1 more) |
 | `eecon-candidates.ts` | — | EFFECTIVE_ECONOMY_TIME_CANDIDATES, EFFECTIVE_ECONOMY_STONE_CANDIDATES, EFFECTIVE_ECONOMY_DISCOUNT_CANDIDATES, EFFECTIVE_ECONOMY_CANDIDATES_BY_PATH (+1 more) |
 | `eecon-compute.ts` | Effective Paths — effective economy, end to end. | COMPARE_MASTERIES_AT_DEFAULT, compareMasteriesAtDigit, compareMasteriesAtFromLabLevels, computeEffectiveEconomy (+4 more) |
-| `eecon-discount.ts` | Effective Economy discounts: | moduleCoinsInvested, LAB_DISCOUNT_UNCOUNTED_LABS, labCoinsRemainingDetailed, labCoinsRemaining (+8 more) |
+| `eecon-discount.ts` | Effective Economy discounts: | moduleCoinsInvested, modulePresetCoinsInvested, LAB_DISCOUNT_UNCOUNTED_LABS, labCoinsRemainingDetailed (+9 more) |
+| `eecon-lab-discount-source.ts` | — | EP_CURRENT_LAB_DISCOUNT_COST_CURVES, EP_CURRENT_LAB_DISCOUNT_LABS |
 | `eecon-levels.ts` | Effective Paths — the levels the eEcon paths buy. | ZERO_EFFECTIVE_ECONOMY_LEVELS, ECONOMY_TIME_LEVEL_KEYS, ECONOMY_STONE_LEVEL_REFS, ECONOMY_STONE_SHARED_KEYS (+1 more) |
 | `eecon-plan.ts` | Effective Paths — planning an eEcon path. | ECONOMY_PLAN_VARIANTS, DISCOUNT_PATH_UNSUPPORTED, SHEET_DEFAULT_COINS_PER_HOUR, EFFECTIVE_ECONOMY_UPGRADES (+2 more) |
 | `eecon-stats.ts` | Effective Paths — the economy stats, `EPC_*`. | ECONOMY_PERK_STACKS, coinsPerKillWorkshopValue, coinsPerKill, coinsCard (+24 more) |
 | `eecon-stone-mastery.ts` | Effective Paths — stone costs for the five card masteries on the econ stone tab. | STONE_MASTERY_COSTS, STONE_MASTERY_LEVEL_KEY_BY_NAME, STONE_MASTERY_CARD_KEY_BY_NAME, STONE_MASTERY_NAMES (+3 more) |
 | `eecon-uw-cd.ts` | Effective Paths — `UW CD`, the synced cooldown composite on the stone tab. | UW_CD_MIN_MAX_COOLDOWN_SECONDS, uwCooldownSecondsAt, uwCdMaxCooldownSeconds, isUwCdCandidateVisible (+5 more) |
+| `ehp-dome.ts` | The workbook’s expected-hit Dome mitigation and stone upgrade previews. | DEFAULT_DOME_HIT_INTERVAL_SECONDS, DEFAULT_DOME_PRESERVATION_LOOKAHEAD, DEFAULT_DOME_EHP_LEVELS, DOME_EHP_UPGRADES (+4 more) |
 | `ehp-from-sheet.ts` | Effective health and regen inputs read from Effective Paths sheet cells, so a sheet's own values can be planned from. | effectiveHealthConfigFromSheet, effectiveHealthLevelsFromSheet, effectiveRegenConfigFromSheet |
 | `ehp-model.ts` | Effective Paths — the complete eHP model. | ZERO_EFFECTIVE_HEALTH_LEVELS, NO_EFFECTIVE_HEALTH_PERKS, zeroEffectiveHealthConfig, zeroEffectiveRegenConfigSource (+10 more) |
 | `ehp-plan.ts` | Effective Paths — planning an eHP path. | HEALTH_PATH_VARIANTS, EFFECTIVE_HEALTH_UPGRADES, planEffectiveHealthPath |
@@ -52,7 +57,7 @@ Effective Paths: the cheapest route to a damage, economy or survivability target
 | `regen-plan.ts` | Effective Paths — the regen path. | computeEffectiveRegen, EFFECTIVE_REGEN_UPGRADES, REGEN_PATH_VARIANTS, planEffectiveRegenPath (+1 more) |
 | `schema.ts` | Effective Paths — the sync schema. | EffectivePathsExprSchema, EffectivePathsInputError, evaluateExpr, collectExprInputs (+16 more) |
 | `stone-costs.ts` | Effective Paths — what a stone upgrade costs. | ASSIST_SUBSTAT_MAX_LEVEL, ASSIST_BONUS_MAX_LEVEL, assistUpgradeStoneCost, cumulativeAssistStoneCost |
-| `types.ts` | The types `mechanics/effective-paths/` exports, in one place — so a neighbouring module finds the shape it needs here instead of declaring its own under a second name. | AssistEfficiencyKind, AssistModuleCategory, ModuleCoinDiscount, EffectivePathsCredit (+62 more) |
+| `types.ts` | The types `mechanics/effective-paths/` exports, in one place — so a neighbouring module finds the shape it needs here instead of declaring its own under a second name. | AssistEfficiencyKind, AssistModuleCategory, ModuleCoinDiscount, EffectivePathsCredit (+64 more) |
 | `ultimate-weapons.ts` | Effective Paths — the `STAT_UW_*` and `EP_UW_*` layer. | chainLightningChance, chainLightningDamage, chainLightningQuantity, deathWaveDamage (+16 more) |
 | `uw-dps.ts` | Effective Paths — what each ultimate weapon contributes per second. | deathWaveDps, chainLightningDps, amplifiedChainLightningDps, smartMissilesDps (+4 more) |
 | `workbook.ts` | Effective Paths — reading the sheet's functions out of a workbook export. | parseWorkbookDefinedNames, buildEffectivePathsDocument, normalizeSheetVersion |

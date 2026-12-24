@@ -6,7 +6,7 @@ Perks, their tiers, and the ones that can be banned.
 
 | File | Purpose | Exports |
 |---|---|---|
-| `data.ts` | Perks as data: | PERK_OVERVIEW_FACTS, PERK_WAVE_REQUIREMENT_BRACKETS, PERK_WAVE_REQUIREMENT_FORMULA, PERK_CHOICE_FACTS (+13 more) |
+| `data.ts` | Perks as data: | PERK_OVERVIEW_FACTS, PERK_WAVE_REQUIREMENT_BRACKETS, PERK_WAVE_REQUIREMENT_FORMULA, PERK_CHOICE_FACTS (+14 more) |
 | `index.ts` | Perks, their tiers, and the ones that can be banned. | — |
 | `types.ts` | The types `data/perks/` exports, in one place — so a neighbouring module finds the shape it needs here instead of declaring its own under a second name. | PerkPoolKey, PerkPoolRate, PerkEntry, PerkWaveRequirementBracket (+3 more) |
 

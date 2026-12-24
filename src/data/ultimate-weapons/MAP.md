@@ -6,6 +6,7 @@ Ultimate weapons and their stones.
 
 | File | Purpose | Exports |
 |---|---|---|
+| `dome.data.ts` | Released v30 build 1320 The Dome ladders and Ultimate Weapon unlock prices. | ULTIMATE_WEAPON_UNLOCK_COSTS, ULTIMATE_WEAPON_PLUS_UNLOCK_COSTS, DOME_WEAPON_INDEX, DOME_BASE_STAT_INDICES (+10 more) |
 | `index.ts` | Ultimate weapons as data: | — |
 | `stats.ts` | Ultimate weapon stat lookups: | findUwWeaponByName, findUwStatByName, getUwStatMaxLevel, sumUwStatCostsBetween (+3 more) |
 | `stones.data.ts` | The ultimate weapon upgrade ladders, by weapon and stat: | uwStoneChartData |

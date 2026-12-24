@@ -5,6 +5,8 @@ import {
   getBattleReportExtendedSaveKeysForTest,
 } from '../../src/save/battle/report-fields'
 
+import { normalizeBattleHistorySaveEntry } from '../../src/save/battle/history-normalize'
+
 describe('buildBattleReportStatFields', () => {
   it('maps save aliases onto run stat keys', () => {
     const mapped = buildBattleReportStatFields({
@@ -59,6 +61,16 @@ describe('buildBattleReportStatFields', () => {
     })
 
     expect(mapped.destroyedInGoldenBot).toBe('950458')
+  })
+
+  it('keeps v30 damage fields as game notation without dropping zero or small nonzero amounts', () => {
+    expect(buildBattleReportStatFields(normalizeBattleHistorySaveEntry({ SmiteDamage: 1e-5, TheDomeBlocked: 0 })))
+      .toMatchObject({ smiteDamage: '1e-5', theDomeBlocked: '0' })
+    expect(buildBattleReportStatFields(normalizeBattleHistorySaveEntry({ SmiteDamage: '-1.25e-5', TheDomeBlocked: '8,25T' })))
+      .toMatchObject({ smiteDamage: '-1.25e-5', theDomeBlocked: '8,25T' })
+    expect(buildBattleReportStatFields({})).not.toHaveProperty('smiteDamage')
+    expect(buildBattleReportStatFields({})).not.toHaveProperty('theDomeBlocked')
+    expect(() => buildBattleReportStatFields(normalizeBattleHistorySaveEntry({ TheDomeBlocked: Infinity }))).toThrow('theDomeBlocked')
   })
 
   it('maps ultimate kill save aliases onto tracker stat keys', () => {
