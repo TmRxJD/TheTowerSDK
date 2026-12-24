@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.14.2
+
+- Add v30 data for the Dome, perk presets and Vault upgrades, and update the Effective Paths planner to workbook v5.13.02.04.
+- Preserve battle damage notation and read workshop values from v30 exports.
+
 ## 0.12.1
 
 **Release housekeeping.** Retired obsolete workbook and artwork-index generators, corrected

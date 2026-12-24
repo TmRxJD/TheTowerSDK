@@ -319,8 +319,6 @@ const NULLARY = CURATED.filter(c => c.params.length === 0).map(c => c.id)
  */
 const CONSTANT_OVER_REAL_DATA = ['bot.statMinLevel']
 
-
-
 describe.skipIf(!MONOREPO)('the two tiers', () => {
   it('keeps the curated set small enough to read, and covers the rest', () => {
     expect(CURATED.length).toBeGreaterThanOrEqual(65)
@@ -376,6 +374,26 @@ describe.skipIf(!MONOREPO)('the registry is a registry', () => {
       ).test(text)
       expect(exported, `${spec.id} -> ${spec.symbol}`).toBe(true)
     }
+  })
+})
+
+describe('current Effective Paths calculators', () => {
+  it('passes the optional unlocked mastery count to the public calculator', () => {
+    const id = 'mechanics.compareMasteriesAtFromLabLevels'
+    const masteryLabLevels = [8, 4, 0, 0]
+    expect(calculatorSpec(id)?.params).toContainEqual({
+      name: 'unlockedMasteryCount', kind: 'number', optional: true, describes: 'number',
+    })
+    expect(runCalculator(id, { masteryLabLevels }).value).toBe(3)
+    expect(runCalculator(id, { masteryLabLevels, unlockedMasteryCount: 3 }).value).toBe(4)
+  })
+
+  it('calculates coins invested in the selected primary and global assist module slots', () => {
+    const id = 'mechanics.modulePresetCoinsInvested'
+    expect(calculatorSpec(id)?.tier).toBe('generated')
+    const primaryLevels = [4, 0, 0, 0]
+    const assistLevels = [0, 3, 0, 0]
+    expect(runCalculator(id, { primaryLevels, assistLevels }).value).toBe(50_000)
   })
 })
 

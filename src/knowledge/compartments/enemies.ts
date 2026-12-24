@@ -21,6 +21,12 @@ import { ENEMY_TYPE_SUMMARIES } from '../../data/enemies/data'
 import type { KnowledgeEdge, KnowledgeNode } from '../substrate/types'
 
 const WIKI_ENEMIES = { origin: 'wiki', ref: 'Enemies', verifiedAt: '2026-08-16' } as const
+const GAME_FLEET_LIVE_MASS = {
+  origin: 'game',
+  ref: 'Fleet mass at activation and on wave transitions',
+  sourceVersion: 'v30.0.0 build 1320',
+  verifiedAt: '2026-12-07',
+} as const
 
 /** The elite spawn-chance chart shipped in this repo, read as a table of numbers. */
 const CHART_ELITE_SPAWN = {
@@ -773,6 +779,7 @@ disambiguation:
       + 'the direction of "you cannot fight them".',
       'They consume the normal-enemy spawn allowance rather than the elite or boss one, so they '
       + 'crowd out ordinary spawns.',
+      'Since v30, their per-wave mass growth caps live mass at 10 times the mass at activation.',
     ],
     implementedBy: ['FLEET_ENEMY_FACTS', 'FLEET_ENEMY_TYPE_FACTS', 'FLEET_SPAWN_ROWS', 'FLEET_REWARD_ROWS'],
     assertions: [
@@ -784,7 +791,7 @@ disambiguation:
       { subject: 'enemy.fleet', predicate: 'moduleShardDropChance', value: 0.2, provenance: { origin: 'wiki', ref: 'Enemies', verifiedAt: '2026-08-16' } },
       { subject: 'enemy.fleet', predicate: 'targetableSinceVersion', value: '28.3', provenance: CATALOG_ENEMIES },
     ],
-    sources: [CATALOG_ENEMIES, WIKI_ENEMIES],
+    sources: [CATALOG_ENEMIES, WIKI_ENEMIES, GAME_FLEET_LIVE_MASS],
   },
   {
     id: 'enemy.typeCoverage',
@@ -1224,8 +1231,9 @@ export const ENEMY_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] =[
     from: 'enemy.mass',
     kind: 'scales',
     to: 'enemy',
-    note: 'Mass rises 4% per wave alive, weakening knockback against long-lived enemies.',
-    sources: [{ ...WIKI_ENEMIES, section: 'Shared characteristics' }],
+    note: 'Mass grows by 4% per wave alive. Since v30, Fleet mass growth caps live mass at '
+      + '10 times the mass at activation.',
+    sources: [{ ...WIKI_ENEMIES, section: 'Shared characteristics' }, GAME_FLEET_LIVE_MASS],
   },
 {
     from: 'enemy.protector',

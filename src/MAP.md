@@ -38,8 +38,8 @@ The package itself — everything that ships, and nothing that does not.
 | [`src/data/themes`](data/themes/MAP.md) | 4 | Themes and the bonuses they carry. |
 | [`src/data/tiers`](data/tiers/MAP.md) | 4 | Tiers, and the campaign tiers that run alongside them. |
 | [`src/data/tournaments`](data/tournaments/MAP.md) | 3 | Tournament leagues, brackets, and the heat each tier carries. |
-| [`src/data/ultimate-weapons`](data/ultimate-weapons/MAP.md) | 4 | Ultimate weapons and their stones. |
-| [`src/data/vault`](data/vault/MAP.md) | 4 | The vault tree and how it is walked. |
+| [`src/data/ultimate-weapons`](data/ultimate-weapons/MAP.md) | 5 | Ultimate weapons and their stones. |
+| [`src/data/vault`](data/vault/MAP.md) | 5 | The vault tree and how it is walked. |
 | [`src/data/workshop`](data/workshop/MAP.md) | 9 | Workshop tables: costs, discounts and upgrade definitions. |
 | [`src/formatting`](formatting/MAP.md) | 1 | Numbers, durations and rates in the game’s own notation. |
 | [`src/formatting/duration`](formatting/duration/MAP.md) | 2 | Durations, in the units a run is measured in. |
@@ -54,8 +54,8 @@ The package itself — everything that ships, and nothing that does not.
 | [`src/mechanics/battle-conditions`](mechanics/battle-conditions/MAP.md) | 6 | Battle conditions, their counters, and the tournament heat index. |
 | [`src/mechanics/bots`](mechanics/bots/MAP.md) | 20 | The three bots: their upgrades, movement, hit behaviour, and medal planning. |
 | [`src/mechanics/cards`](mechanics/cards/MAP.md) | 3 | Card costs and the lookup from a card to the effect it applies. |
-| [`src/mechanics/combat`](mechanics/combat/MAP.md) | 29 | What the tower does to enemies — damage, its multipliers, and every on-hit effect. |
-| [`src/mechanics/effective-paths`](mechanics/effective-paths/MAP.md) | 51 | Effective Paths: the cheapest route to a damage, economy or survivability target. |
+| [`src/mechanics/combat`](mechanics/combat/MAP.md) | 30 | What the tower does to enemies — damage, its multipliers, and every on-hit effect. |
+| [`src/mechanics/effective-paths`](mechanics/effective-paths/MAP.md) | 56 | Effective Paths: the cheapest route to a damage, economy or survivability target. |
 | [`src/mechanics/effective-paths/common`](mechanics/effective-paths/common/MAP.md) | 2 | The shapes every path shares — a step, an exclusion, the lab and workshop discounts it prices with. |
 | [`src/mechanics/effective-paths/edamage`](mechanics/effective-paths/edamage/MAP.md) | 2 | The types the damage paths export, re-exported by the folder above. |
 | [`src/mechanics/effective-paths/eecon`](mechanics/effective-paths/eecon/MAP.md) | 2 | The types the economy paths export, re-exported by the folder above. |
@@ -66,7 +66,7 @@ The package itself — everything that ships, and nothing that does not.
 | [`src/mechanics/guardians`](mechanics/guardians/MAP.md) | 3 | Guardian damage and the chips that shape it. |
 | [`src/mechanics/labs`](mechanics/labs/MAP.md) | 6 | Lab research: what a level costs and what it unlocks. |
 | [`src/mechanics/modules`](mechanics/modules/MAP.md) | 11 | Module effects, cluster grouping and upgrade paths. |
-| [`src/mechanics/perks`](mechanics/perks/MAP.md) | 3 | What a perk is worth. |
+| [`src/mechanics/perks`](mechanics/perks/MAP.md) | 4 | What a perk is worth. |
 | [`src/mechanics/planning`](mechanics/planning/MAP.md) | 2 | Deciding what to buy next, rather than what something does. |
 | [`src/mechanics/primitives`](mechanics/primitives/MAP.md) | 6 | The arithmetic and fixed values every other mechanic is built on. |
 | [`src/mechanics/resource-drops`](mechanics/resource-drops/MAP.md) | 20 | Coin and cell income: where it comes from and how it is simulated. |

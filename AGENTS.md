@@ -35,7 +35,7 @@ Read it before adding a file, moving one, or naming anything.
    [Consult the wiki](#consult-the-wiki-before-describing-a-mechanic) and the monorepo contract
    `docs/AGENT_GAME_MECHANICS_CONTRACT.md` —
    `begin_mechanic_task` is mandatory when MCP is available. It is not optional.
-2. **Find the export; do not invent one.** There are <!--count:sdk.exports-->3001<!--/count--> exports across <!--count:sdk.entryPoints-->15<!--/count--> entry points. Use the
+2. **Find the export; do not invent one.** There are <!--count:sdk.exports-->3029<!--/count--> exports across <!--count:sdk.entryPoints-->15<!--/count--> entry points. Use the
    map below, then `list_exports` with a filter, then `get_export`. A plausible-looking name you
    guessed will not exist.
 
@@ -65,12 +65,12 @@ Sizes are exports, not files — they say how much you are searching through.
 
 | Entry point | Exports | Holds | Reach for it when |
 |---|---:|---|---|
-| `thetowersdk/data` | <!--count:sdk.exports.data-->466<!--/count--> | Game tables and catalogs | You need a cost, a level curve, an effect value, a name |
-| `thetowersdk/save` | <!--count:sdk.exports.save-->444<!--/count--> | `playerInfo.dat` readers | You need what a specific player has |
-| `thetowersdk/mechanics` | <!--count:sdk.exports.mechanics-->1467<!--/count--> | Formulas | You need to compute something the game computes |
+| `thetowersdk/data` | <!--count:sdk.exports.data-->483<!--/count--> | Game tables and catalogs | You need a cost, a level curve, an effect value, a name |
+| `thetowersdk/save` | <!--count:sdk.exports.save-->447<!--/count--> | `playerInfo.dat` readers | You need what a specific player has |
+| `thetowersdk/mechanics` | <!--count:sdk.exports.mechanics-->1474<!--/count--> | Formulas | You need to compute something the game computes |
 | `thetowersdk/knowledge` | <!--count:sdk.exports.knowledge-->377<!--/count--> | What a number MEANS, and how it is misread | You are modelling a mechanic, not just reading a value |
 | `thetowersdk/charts` | <!--count:sdk.exports.charts-->86<!--/count--> | Curated chart datasets | You are rendering a table the game shows |
-| `thetowersdk/formatting` | <!--count:sdk.exports.formatting-->44<!--/count--> | Number and duration display | You need it to read the way the game shows it |
+| `thetowersdk/formatting` | <!--count:sdk.exports.formatting-->45<!--/count--> | Number and duration display | You need it to read the way the game shows it |
 | `thetowersdk/wiki` | <!--count:sdk.exports.wiki-->38<!--/count--> | Wikitext → Markdown, page fetch | You need to know how a mechanic behaves |
 | `thetowersdk/builders` | <!--count:sdk.exports.builders-->28<!--/count--> | Calculators that declare their own inputs | You want a form, a command and a test from one place |
 | `thetowersdk/save-decoder` | <!--count:sdk.exports.save-decoder-->5<!--/count--> | The save reader with no Node imports | You are decoding a save in a browser |
@@ -93,9 +93,10 @@ Catalogs are the entry into game data. Each is an array of typed rows.
 | `LAB_CATALOG` | Every research lab: levels, coin cost and duration per level, caps |
 | `CARD_IMPORT_CATALOG` | Cards, their ids, rarities and per-level values |
 | `MODULE_TEMPLATES` · `MODULE_SUBSTAT_CANONICAL_DATA` | Modules, rarities, substat definitions |
-| `ULTIMATE_WEAPON_IMPORT_CATALOG` | The nine weapons, their stats and plus-levels |
+| `ULTIMATE_WEAPON_IMPORT_CATALOG` | The ten released weapons, their stats and plus-levels |
 | `BOT_IMPORT_CATALOG` · `GUARDIAN_CHIP_IMPORT_CATALOG` | Bots and guardian chips |
-| `VAULT_POWER_IMPORT_CATALOG` · `VAULT_HARMONY_IMPORT_CATALOG` | The two vault trees |
+| `VAULT_POWER_IMPORT_CATALOG` · `VAULT_HARMONY_IMPORT_CATALOG` | The two historical Vault import trees |
+| `VAULT_V30_GROUPS` | 15 released-data groups and 120 upgrade rows. Determine live availability from the verified unlock requirements and player state. |
 | `RELIC_IMPORT_CATALOG` | Relics and their bonus types — **read the note on units below** |
 | `LAB_RESEARCH_IMPORT_CATALOG` | Research entries as the save stores them |
 | `PLAYER_DATA_FIELD_CATALOG` | Named save fields |
@@ -137,7 +138,7 @@ Rules that hold for all of them:
 
 ### `mechanics` — the formulas
 
-<!--count:sdk.mechanicsExports-->1467<!--/count--> exports. By area, so you know which filter to pass `list_exports`:
+<!--count:sdk.mechanicsExports-->1474<!--/count--> exports. By area, so you know which filter to pass `list_exports`:
 
 | Area | ~Exports | Covers |
 |---|---:|---|

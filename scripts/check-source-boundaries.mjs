@@ -33,6 +33,10 @@ const RULES = [
 /** Explicit guard definitions are checks, rather than claims about how game values were obtained. */
 const GUARDS = new Set(['scripts/check-source-boundaries.mjs', 'scripts/check-conventions.mjs', 'tests/scripts/source-boundaries.test.ts'])
 
+// A historical persisted key is public input compatibility, not tooling provenance.
+// Allow only this exact declaration in its compatibility map; still inspect all other lines.
+const LEGACY_LAB_INPUT = "  'AssetsTools.NET.AssetTypeArrayInfo': 'Damage',"
+
 /** Inspect every path, and text formats used by source, fixtures, docs and the site. */
 export function auditSourceBoundaries(root = ROOT) {
   const problems = []
@@ -52,7 +56,8 @@ export function auditSourceBoundaries(root = ROOT) {
       lines.forEach((line, index) => {
         const assetLayout = /^(?:src\/data\/assets|src\/assets)\//.test(relative)
           && /\b(?:sourceAsset|pathId)["']?\s*[?:]/.test(line)
-        if (assetLayout || RULES.some(rule => rule.test(line))) problems.push(`${relative}:${index + 1}: private tooling reference`)
+        const legacyLabInput = relative === 'src/data/labs/display-overrides.ts' && line === LEGACY_LAB_INPUT
+        if (assetLayout || (!legacyLabInput && RULES.some(rule => rule.test(line)))) problems.push(`${relative}:${index + 1}: private tooling reference`)
       })
     }
   }

@@ -4,6 +4,7 @@
  * - ELS reduction subtract = ELS counter-lab modifier × heatLevel[22] × 0.005
  * - Guaranteed tournament ELS subtract caps: **all leagues 0** in v29 (no index-22 HeatDefinition)
  * - Heat ramps with wave via the same breakpoint table used by thorns / Wave Info
+ * - Callers supply the current wave after Intro Sprint and Wave Skip have been applied in v30
  */
 /* ── file map ─────────────────────────────────────────────────────────────────
  * exports    HEAT_BC_INDEX_ELS_REDUCTION, GUARANTEED_ELS_REDUCTION_MAX, TOURNAMENT_HEAT_WAVE_TABLE, getTournamentHeatProfile, tournamentLeagueHasHeat, getHeatEffectivenessPercent, getHeatRampPercent, computeElsReductionHeatLevel (+5 more)
@@ -86,6 +87,7 @@ function useT14HeatColumn(league: TournamentLeague | null): boolean {
 
 /**
  * Resistance BC retention % at a run wave (thorns, random heat BCs, etc.).
+ * Pass the current run wave after Intro Sprint and Wave Skip have been applied.
  * Decreases as tournament heat builds; see {@link getHeatRampPercent} for ramp-up strength.
  */
 export function getHeatEffectivenessPercent(
@@ -104,6 +106,7 @@ export function getHeatEffectivenessPercent(
 /**
  * Tournament heat ramp % (0 at run start → ~95 at wave 1000).
  * Complement of {@link getHeatEffectivenessPercent}; used by debuff heat BCs such as ELS Reduction.
+ * Pass the same post-skip current wave.
  */
 export function getHeatRampPercent(
   wave: number,

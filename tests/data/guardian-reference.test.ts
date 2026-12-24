@@ -6,11 +6,10 @@ import { guardianUpgrades } from '../../src/data/guardians/upgrades.data'
 /**
  * Checks our guardian upgrade tables against the Effective Paths reference.
  *
- * Every one of the 1436 shared values agreed but four, all the same fault:
- * Attack and Ally both claimed a level 90 cooldown of 30s costing 90, where
- * every other row in those same columns follows cooldown = 121 - level and
- * cost = level - 1, which gives 31s costing 89. Our own arithmetic and the
- * reference agreed against that last row, so it was corrected.
+ * Reference levels count paid upgrades from zero; SDK source rows start at one.
+ * Assert presence before comparing: skipping absent rows previously hid the
+ * final Attack, Ally and Fetch cooldown upgrades. Current Chips wiki tables
+ * independently confirm their 30s, 30s and 60s endpoints.
  */
 
 interface GuardianReference {
@@ -56,7 +55,8 @@ describe('guardian upgrades against the Effective Paths reference', () => {
       for (const entry of group.levels) {
         // The sheet numbers levels from 0 where ours start at 1.
         const record = ours[entry.level]
-        if (!record) continue
+        expect(record, `${group.group} reference level ${entry.level} must exist`).toBeDefined()
+        if (!record) throw new Error(`${group.group} reference level ${entry.level} is missing`)
 
         for (let index = 0; index < group.stats.length; index += 1) {
           const stat = group.stats[index]
@@ -103,5 +103,19 @@ describe('guardian upgrades against the Effective Paths reference', () => {
     // Not a discrepancy to chase: the tab covers five groups and we carry six.
     expect(reference.groups.map(group => group.group)).not.toContain('SCOUT')
     expect(guardianUpgrades.scout.length).toBeGreaterThan(0)
+  })
+
+  it('includes the Fetch cooldown endpoint documented by Chips/Fetch', () => {
+    // Wiki Chips/Fetch: 120s free base, 61s costs 118 Bits, 60s costs 120 Bits.
+    expect(guardianUpgrades.fetch[0]).toMatchObject({ level: 1, cooldown: '120s', cooldownCost: 0 })
+    expect(guardianUpgrades.fetch[59]).toMatchObject({ level: 60, cooldown: '61s', cooldownCost: 118 })
+    expect(guardianUpgrades.fetch[60]).toMatchObject({ level: 61, cooldown: '60s', cooldownCost: 120 })
+    expect(guardianUpgrades.fetch.reduce((sum, row) => sum + (row.cooldownCost ?? 0), 0)).toBe(3660)
+  })
+
+  it.each(['attack', 'ally'] as const)('includes the %s 30s cooldown endpoint', chip => {
+    // Wiki Chips/Attack and Chips/Ally: final cooldown upgrade costs 90 Bits.
+    expect(guardianUpgrades[chip][90]).toMatchObject({ level: 91, cooldown: '30s', cooldownCost: 90 })
+    expect(guardianUpgrades[chip].reduce((sum, row) => sum + (row.cooldownCost ?? 0), 0)).toBe(4095)
   })
 })

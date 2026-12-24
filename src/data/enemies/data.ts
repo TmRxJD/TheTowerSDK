@@ -15,6 +15,7 @@ export const ENEMIES_OVERVIEW_FACTS = [
   'Enemy categories are Normal, Elite, Fleet, and Boss.',
   'Spawn caps at one time are 150 total: 120 normal, 20 elites, and 10 bosses. Fleet enemies use normal spawn-cap slots.',
   'Shared mechanics include a 4% damage heat-up per hit, 50% coin decay after more than 3 waves alive, and 4% mass growth for each wave an enemy survives.',
+  'Since v30, Fleet mass growth per wave caps live mass at 10 times the mass at activation.',
 ] as const
 
 export const NORMAL_AND_BOSS_ENEMY_FACTS = [

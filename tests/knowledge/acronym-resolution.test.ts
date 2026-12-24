@@ -48,12 +48,12 @@ describe('weapon initials and the domain they need', () => {
     expect([...WEAPON_INITIALS_NEEDING_DOMAIN].sort()).toEqual(failing.sort())
   })
 
-  it('leaves exactly one of the nine unresolvable without a domain', () => {
+  it('leaves exactly one of the ten unresolvable without a domain', () => {
     expect(WEAPON_INITIALS_NEEDING_DOMAIN).toEqual(['SL'])
-    expect(INITIALS.length - WEAPON_INITIALS_NEEDING_DOMAIN.length).toBe(8)
+    expect(INITIALS.length - WEAPON_INITIALS_NEEDING_DOMAIN.length).toBe(9)
   })
 
-  it('resolves all nine once the domain is supplied', () => {
+  it('resolves all ten once the domain is supplied', () => {
     for (const initial of INITIALS) {
       const expanded = expandAcronym(initial, WEAPON_INITIAL_DOMAIN as never)
       expect(expanded, initial).toBe(

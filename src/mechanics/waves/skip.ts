@@ -6,6 +6,8 @@
  */
 /**
  * Intro Sprint: how many waves it skips at the start of a run.
+ * In v30, the Heat update uses the current run wave after the game processes
+ * Intro Sprint and Wave Skip.
  */
 export function getWavesToSkipForIntroSprint(input: {
   cardActive: boolean

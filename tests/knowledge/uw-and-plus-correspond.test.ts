@@ -89,6 +89,7 @@ describe('ultimate weapon stone claims hold together', () => {
     const abilityNodes = plus.nodes.filter(n => n.id.startsWith('ultimateWeaponPlus.'))
     const tiers = abilityNodes.flatMap(n => n.assertions ?? []).filter(a => a.predicate === 'maxTier')
     expect(tiers).toHaveLength(Object.keys(UW_PLUS_ABILITIES).length)
-    expect(tiers.every(a => a.value === UW_PLUS_MAX_TIER)).toBe(true)
+    expect(tiers.find(a => a.subject === 'ultimateWeaponPlus.Preservation')?.value).toBe(10)
+    expect(tiers.filter(a => a.subject !== 'ultimateWeaponPlus.Preservation').every(a => a.value === UW_PLUS_MAX_TIER)).toBe(true)
   })
 })

@@ -90,7 +90,7 @@ export const TOWER_COMPARTMENTS: readonly Compartment[] = [
   {
     id: 'ultimate-weapons',
     domain: 'ultimate weapons, UW stats, cooldowns, UW damage',
-    summary: 'The nine ultimate weapons, their three stats each, and the damage formula.',
+    summary: 'The ten released ultimate weapons, their three base stats each, and the damage formula.',
     nodes: ULTIMATE_WEAPON_KNOWLEDGE_NODES,
     edges: ULTIMATE_WEAPON_KNOWLEDGE_EDGES,
   },

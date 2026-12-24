@@ -8,6 +8,7 @@ What a perk is worth.
 |---|---|---|
 | `benefit.ts` | `Perks.PerkBenefitUp` and `PerkBenefitDown`, as the game computes them. | PERK_LAB_RESEARCH_INDEX, PERK_INDICES_WITHOUT_LAB_SCALING, PERK_INDICES_RETURNING_COMPLEMENT, PERK_INDEX_WITH_HALF_LAB (+5 more) |
 | `index.ts` | What a perk is worth. | — |
+| `presets.ts` | Perk preset availability and slot count from the v30 research and Vault gates. | PERK_PRESETS_RESEARCH_LEVEL, PERK_PRESETS_VAULT_ID, computePerkPresetSlots |
 | `types.ts` | The types `mechanics/perks/` exports, in one place — so a neighbouring module finds the shape it needs here instead of declaring its own under a second name. | PerkBenefitInput |
 
 [← src](../../MAP.md) · [← the package](../../../MAP.md)

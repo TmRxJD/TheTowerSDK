@@ -16,6 +16,24 @@ function fixture() {
 afterEach(() => roots.splice(0).forEach(root => rmSync(root, { recursive: true, force: true })))
 
 describe('source boundaries', () => {
+  it('allows only the exact historical lab key declaration in its compatibility module', () => {
+    const root = fixture()
+    const directory = path.join(root, 'src/data/labs')
+    mkdirSync(directory, { recursive: true })
+    const declaration = "  'AssetsTools.NET.AssetTypeArrayInfo': 'Damage',"
+    const compatibilityFile = path.join(directory, 'display-overrides.ts')
+    writeFileSync(compatibilityFile, declaration)
+    expect(auditSourceBoundaries(root).problems).toEqual([])
+
+    writeFileSync(compatibilityFile, `${declaration} // tower-extractor`)
+    expect(auditSourceBoundaries(root).problems).toHaveLength(1)
+    writeFileSync(compatibilityFile, "  'AssetsTools.NET.OtherType': 'Damage',")
+    expect(auditSourceBoundaries(root).problems).toHaveLength(1)
+    writeFileSync(compatibilityFile, declaration)
+    writeFileSync(path.join(directory, 'other.ts'), declaration)
+    expect(auditSourceBoundaries(root).problems).toEqual(['src/data/labs/other.ts:1: private tooling reference'])
+  })
+
   it('finds private tooling across source, fixtures, docs and site files without rewriting them', () => {
     const root = fixture()
     for (const file of ['code.ts', 'fixture.json', 'guide.md', 'page.svelte', 'graph.mjs']) {

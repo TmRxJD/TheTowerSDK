@@ -15,7 +15,7 @@ npm install thetowersdk@0.13.0 --save-exact
 - **Formulas** — enemy scaling, damage, ultimate weapons, drops and workshop stats, as functions you
   call with a tier, a wave or a level.
 - **Charts** — every level progression is already a plot-ready series, so the shipped catalogs cover
-  [808 chartable series](#charts) without you authoring one.
+  [814 chartable series](#charts) without you authoring one.
 
 TypeScript, MIT licensed, one runtime dependency (`zod`).
 
@@ -145,6 +145,10 @@ Export files contain personal account data. Tell users plainly if your tool uplo
 | `readLifetimeFromSaveRoot` | Lifetime totals |
 | `readDissonanceCycleWavesFromSaveRoot` | Best wave per tier this dissonance cycle |
 | `listImportableBattleRuns` | Run history |
+
+The build 1320 `VAULT_V30_GROUPS` catalog packages 120 upgrade rows in 15 groups.
+A catalog row supplies typed reference data. Player-specific availability depends on the
+verified requirements and player state. Historical Vault exports retain their existing read formats.
 
 Plus perks, "killed by" and per-run battle report fields — see [`src/save/index.ts`](src/save/index.ts).
 
@@ -478,15 +482,15 @@ every chart over the same array update together — which is the point of
 Markdown, so documentation tables regenerate instead of rotting.
 See [`examples/05-generate-a-cost-table.ts`](examples/05-generate-a-cost-table.ts).
 
-**How much is chartable.** The shipped catalogs support **808 distinct series** — one per measurable
+**How much is chartable.** The shipped catalogs support **814 distinct series** — one per measurable
 field that varies across a level range:
 
 | Source | Series | What varies |
 |---|---|---|
-| Labs | 470 | Coin cost and research time, per lab |
+| Labs | 468 | Coin cost and research time, per lab |
 | Workshop | 141 | Stat value, cash cost, coin cost |
 | Cards | 64 | Level values and mastery values |
-| Ultimate weapons | 72 | Stat value and stone cost, per stat |
+| Ultimate weapons | 80 | Stat value and stone cost, per stat |
 | Guardians | 36 | Chip stat value and cost |
 | Bots | 25 | Per-stat progressions, including plus variants |
 

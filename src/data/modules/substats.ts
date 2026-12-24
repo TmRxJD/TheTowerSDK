@@ -119,6 +119,9 @@ export const MODULE_SUBSTAT_CANONICAL_DATA: Record<ModuleSubstatCanonicalCategor
       substat('Chain Lightning - Damage', { Common: '+8x', Rare: '+15x', Epic: '+25x', Legendary: '+50x', Mythic: '+100x', Ancestral: '+250x' }),
       substat('Chain Lightning - Quantity', { Common: '', Rare: '', Epic: '+1', Legendary: '+2', Mythic: '+3', Ancestral: '+4' }),
       substat('Chain Lightning - Chance', { Common: '+2%', Rare: '+4%', Epic: '+6%', Legendary: '+9%', Mythic: '+12%', Ancestral: '+15%' }),
+      substat('The Dome - Block', { Ancestral: '+5%' }),
+      substat('The Dome - Amplification', { Mythic: '+1%', Ancestral: '+1.5%' }),
+      substat('The Dome - Cooldown', { Mythic: '-5s', Ancestral: '-10s' }),
     ],
   },
 }

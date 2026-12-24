@@ -81,6 +81,14 @@ export const GLOSSARY_CONCEPTS: readonly GlossaryEntry[] = [
     definition: 'Inner Land Mines ultimate weapon.',
   },
 
+  {
+    term: 'TD',
+    kind: 'acronym',
+    domain: 'ultimate-weapon',
+    expansion: 'The Dome',
+    definition: 'The Dome ultimate weapon.',
+  },
+
   // ── Workshop and enemy scaling ────────────────────────────────────────────
   {
     term: 'ELS',

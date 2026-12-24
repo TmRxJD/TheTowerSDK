@@ -1878,6 +1878,10 @@ export const PLAYER_DATA_FIELDS_BY_DOMAIN = {
       'type': 'double',
     },
     {
+      'name': 'totalDamageBySmiteThisRound',
+      'type': 'double',
+    },
+    {
       'name': 'totalDamageByDeathWaveThisRound',
       'type': 'double',
     },
@@ -2171,6 +2175,18 @@ export const PLAYER_DATA_FIELDS_BY_DOMAIN = {
     },
     {
       'name': 'firstPerkIndex',
+      'type': 'int',
+    },
+    {
+      'name': 'firstPerkIndices',
+      'type': 'int[]',
+    },
+    {
+      'name': 'perkPresets',
+      'type': 'List<PerkPresetData>',
+    },
+    {
+      'name': 'currentPerkPreset',
       'type': 'int',
     },
     {

@@ -7,7 +7,7 @@ Development tooling for this repository. Never published, never imported by `src
 | Directory | Files | What lives here |
 |---|---|---|
 | [`tooling/builders`](builders/MAP.md) | 1 | Development tooling. Not shipped. |
-| [`tooling/coverage`](coverage/MAP.md) | 5 | Which formulas are covered, and by what. |
+| [`tooling/coverage`](coverage/MAP.md) | 6 | Which formulas are covered, and by what. |
 | [`tooling/debug-graph`](debug-graph/MAP.md) | 5 | Development tooling. Not shipped. |
 | [`tooling/docs-gen`](docs-gen/MAP.md) | 1 | Development tooling. Not shipped. |
 | [`tooling/kernel`](kernel/MAP.md) | 4 | Development tooling. Not shipped. |

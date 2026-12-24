@@ -1,6 +1,6 @@
 {
   "name": "thetowersdk",
-  "version": "0.14.1",
+  "version": "0.14.2",
   "description": "Game data and save-file reading for The Tower â€” build your own calculators and tools.",
   "license": "MIT",
   "author": "TmRxJD (https://github.com/TmRxJD)",
@@ -228,7 +228,7 @@
     "!mcp/**/*.test.mjs"
   ],
   "dependencies": {
-    "zod": "^4.3.6"
+    "zod": "^4.6.6"
   },
   "devDependencies": {
     "@eslint/js": "^9.18.0",
@@ -237,7 +237,11 @@
     "tsx": "^4.21.0",
     "typescript": "~5.8.3",
     "typescript-eslint": "^8.20.0",
-    "vitest": "^3.0.0",
+    "vite": "6.4.4",
+    "vitest": "4.1.11",
     "xlsx": "^0.18.5"
+  },
+  "overrides": {
+    "vite": "$vite"
   }
 }

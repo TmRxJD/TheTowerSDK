@@ -13,6 +13,8 @@
 
 export interface LabCatalogLevel {
   level: number
+  /** Alternate in-game research label at this level. */
+  name?: string
   /** "27:46:00" or "10d 19h 11m". Use parseDurationToHours, not a split. */
   duration: string
   /** Absolute coins. Never pre-scaled by a currency suffix. */
@@ -34,6 +36,8 @@ export interface LabCatalogRecord {
    * One per lab, not one per level.
    */
   value?: number | Record<string, number>
+  /** Known game cap when the cost/time table ends below it. */
+  maxLevel?: number
   levels: LabCatalogLevel[]
 }
 
@@ -51,6 +55,7 @@ export interface LabResearchImportRow {
 
 export interface ToolLabLevel {
   level: number
+  name?: string
   duration: string | number
   /** Absolute coins. There is no currency suffix to apply. */
   cost?: number
@@ -61,6 +66,7 @@ export interface ToolLabRecord {
   type?: string
   base?: number
   value?: unknown
+  maxLevel?: number
   levels?: ToolLabLevel[]
   saveIndex?: number
   displayName?: string

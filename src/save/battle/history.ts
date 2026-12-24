@@ -52,11 +52,7 @@ export function looksLikeBattleRun(run: unknown): boolean {
 }
 
 export function countImportableBattleRuns(parsedRoot: unknown): number {
-  const items = findBattleHistoryItems(parsedRoot)
-  if (!items) {
-    return 0
-  }
-  return items.filter(looksLikeBattleRun).length
+  return listImportableBattleRuns(parsedRoot).length
 }
 
 export function listImportableBattleRuns(parsedRoot: unknown): Record<string, unknown>[] {
@@ -65,8 +61,9 @@ export function listImportableBattleRuns(parsedRoot: unknown): Record<string, un
     return []
   }
   return items
+    .filter((entry): entry is Record<string, unknown> => !!entry && typeof entry === 'object' && !Array.isArray(entry))
+    .map(entry => normalizeBattleHistorySaveEntry(entry))
     .filter(looksLikeBattleRun)
-    .map(entry => normalizeBattleHistorySaveEntry(entry as Record<string, unknown>))
 }
 
 /** How many of a player's best runs the game averages for its coins/hour stat. */

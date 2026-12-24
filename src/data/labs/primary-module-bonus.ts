@@ -1,4 +1,4 @@
-/** Primary-module lab levels for game 29.1.0 with neutral cost/time modifiers. */
+/** Primary-module lab levels verified against build 1320 with neutral cost and time modifiers. */
 /* ── file map ─────────────────────────────────────────────────────────────────
  * exports    PRIMARY_MODULE_BONUS_LABS
  * depends    src/data/labs/types

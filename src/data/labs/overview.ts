@@ -88,8 +88,10 @@ function normalizeCatalogLab(lab: LabCatalogRecord): ToolLabRecord {
     type: lab.category ?? undefined,
     base: lab.base,
     value: lab.value,
+    ...(lab.maxLevel === undefined ? {} : { maxLevel: lab.maxLevel }),
     levels: lab.levels.map(level => ({
       level: level.level,
+      ...(level.name === undefined ? {} : { name: level.name }),
       duration: level.duration,
       cost: level.cost,
     })),
@@ -235,6 +237,7 @@ export function isLabSpeedLab(lab: ToolLabRecord): boolean {
 }
 
 export function getLabMaxLevel(lab: ToolLabRecord | null | undefined): number {
+  if (lab?.maxLevel !== undefined) return lab.maxLevel
   if (!lab || !Array.isArray(lab.levels) || lab.levels.length === 0) {
     const research = findLabResearchBySlug(lab?.name ?? '') ?? findLabResearchByDisplayName(lab?.displayName ?? '')
     return research?.levelMax ?? 0

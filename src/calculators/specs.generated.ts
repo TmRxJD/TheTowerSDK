@@ -750,6 +750,7 @@ import {
   labCoinsRemaining,
   labCoinsRemainingDetailed,
   moduleCoinsInvested,
+  modulePresetCoinsInvested,
   planEffectiveEconomyDiscountPath,
 } from '../mechanics/effective-paths/eecon-discount'
 import {
@@ -7484,6 +7485,7 @@ export const GENERATED_CALCULATORS: readonly CalculatorSpec[] = [
     because: 'Exported from mechanics and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
     params: [
       { name: 'masteryLabLevels', kind: 'object', describes: 'readonly number[]' },
+      { name: 'unlockedMasteryCount', kind: 'number', optional: true, describes: 'number' },
     ],
     returns: { kind: 'number', describes: 'number' },
     invariants: ['not yet checked — this entry is generated, not curated'],
@@ -7542,6 +7544,24 @@ export const GENERATED_CALCULATORS: readonly CalculatorSpec[] = [
     invariants: ['not yet checked — this entry is generated, not curated'],
     reads: [],
     produces: ['mechanics.moduleCoinsInvested'],
+    dependsOn: [],
+  },
+  {
+    id: 'mechanics.modulePresetCoinsInvested',
+    title: 'modulePresetCoinsInvested',
+    entry: 'mechanics',
+    module: 'packages/sdk/src/mechanics/effective-paths/eecon-discount.ts',
+    symbol: 'modulePresetCoinsInvested',
+    tier: 'generated',
+    because: 'Exported from mechanics and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
+    params: [
+      { name: 'primaryLevels', kind: 'object', describes: 'readonly number[]' },
+      { name: 'assistLevels', kind: 'object', describes: 'readonly number[]' },
+    ],
+    returns: { kind: 'number', describes: 'number' },
+    invariants: ['not yet checked — this entry is generated, not curated'],
+    reads: [],
+    produces: ['mechanics.modulePresetCoinsInvested'],
     dependsOn: [],
   },
   {
@@ -26842,10 +26862,11 @@ export const GENERATED_IMPLEMENTATIONS: Record<string, (args: Record<string, unk
   'mechanics.checkEffectiveDamageInputs': a => checkEffectiveDamageInputs(a.config as never, a.levels as never),
   'mechanics.assertEffectiveDamageInputs': a => assertEffectiveDamageInputs(a.config as never, a.levels as never),
   'mechanics.compareMasteriesAtDigit': a => compareMasteriesAtDigit(a.ax29 as never),
-  'mechanics.compareMasteriesAtFromLabLevels': a => compareMasteriesAtFromLabLevels(a.masteryLabLevels as never),
+  'mechanics.compareMasteriesAtFromLabLevels': a => compareMasteriesAtFromLabLevels(a.masteryLabLevels as never, a.unlockedMasteryCount as never),
   'mechanics.computeEffectiveEconomy': a => computeEffectiveEconomy(a.config as never, a.levels as never, a.shadow as never),
   'mechanics.zeroEffectiveEconomyConfig': a => zeroEffectiveEconomyConfig(),
   'mechanics.moduleCoinsInvested': a => moduleCoinsInvested(a.slotLevels as never),
+  'mechanics.modulePresetCoinsInvested': a => modulePresetCoinsInvested(a.primaryLevels as never, a.assistLevels as never),
   'mechanics.labCoinsRemainingDetailed': a => labCoinsRemainingDetailed(a.levelOf as never, a.options as never),
   'mechanics.labCoinsRemaining': a => labCoinsRemaining(a.levelOf as never),
   'mechanics.effectiveEconomyDiscountValue': a => effectiveEconomyDiscountValue(a.key as never, a.level as never, a.totals as never),

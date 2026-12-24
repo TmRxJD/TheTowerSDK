@@ -133,7 +133,7 @@ export function readUltimateWeaponsFromSaveRoot(parsedRoot: unknown): UltimateWe
   }
 
   const slotCount = Math.max(unlocked.length, active.length, plusLevels.length, plusUnlocked.length, plusOn.length, 0)
-  if (slotCount > 0 && slotCount !== UW_CATALOG_SLOT_COUNT) {
+  if (slotCount > 0 && slotCount !== UW_CATALOG_SLOT_COUNT && slotCount !== UW_SAVE_SLOT_WEAPON_NAMES_LEGACY.length) {
     warnings.push(`Expected ${UW_CATALOG_SLOT_COUNT} weapon slots; save has ${slotCount}.`)
   }
   if (!IMPORT_CATALOG_META.populated.ultimateWeapons) {

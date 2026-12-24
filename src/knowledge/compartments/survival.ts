@@ -232,8 +232,7 @@ export const SURVIVAL_KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
     traps: [
       'Knockback force HAS NO DOCUMENTED UNIT and its exact interaction is unknown even to the '
       + 'wiki. Do not present a derived knockback distance as a fact.',
-      'Enemy mass reduces it, and mass rises 4% per wave an enemy stays alive — so knockback '
-      + 'weakens as a run goes on, exactly when it is most needed.',
+      'Enemies affected by knockback become harder to push as their mass grows by 4% per wave alive.',
       'Paired with Bounce Shot, enemies cannot be pushed TOWARD the tower.',
     ],
     assertions: [
@@ -287,7 +286,7 @@ export const SURVIVAL_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] =[
     from: 'enemy.mass',
     kind: 'caps',
     to: 'knockback',
-    note: 'Mass rises 4% per wave alive, so knockback decays against long-lived enemies.',
+    note: 'Per-wave mass growth weakens knockback against enemies that can be pushed.',
     sources: [WIKI_KNOCKBACK],
   }
 ]
