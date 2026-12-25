@@ -431,7 +431,10 @@
 			<CodeBlock code={chartSnippet} />
 		</GlassPanel>
 	</div>
-	<p class="mt-4 text-sm"><a href={href('/docs/charts/')}>Charts Docs →</a></p>
+	<p class="mt-4 text-sm">
+		<a href={href('/docs/charts/')}>Charts Docs →</a>
+		· <a href={href('/docs/charts/max-costs/#costs')}>Ultimate Weapon Max Costs →</a>
+	</p>
 </section>
 
 <section class="section-rule section-art mt-16" style={sectionArt(6)}>

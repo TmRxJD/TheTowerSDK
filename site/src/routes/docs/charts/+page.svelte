@@ -1,17 +1,58 @@
 <script lang="ts">
-	import { sdkFacts } from '$lib/sdk-facts';
+	import type { PageData } from './$types';
 	import CodeBlock from '$lib/ui/CodeBlock.svelte';
 	import { href } from '$lib/paths';
+	let { data }: { data: PageData } = $props();
+	let search = $state('');
+	const results = $derived(
+		data.charts.filter((entry) =>
+			search.trim()
+				? [entry.title, entry.pathId, entry.rendererKey].some((text) =>
+						text.toLowerCase().includes(search.trim().toLowerCase())
+					)
+				: entry.rendererKey === 'uw-max-costs'
+		)
+	);
 </script>
 
 <h1 class="text-3xl font-semibold">Charts</h1>
 <p class="mt-3 text-muted">
-	Forty-six ready-made chart datasets — cost curves, upgrade ladders, spawn rates, drop tables —
-	each one resolving to a finished table with its own title, columns and formatted cells. Render
-	them however you like: as HTML, as an image, into a spreadsheet, or as a Discord embed.
+	Explore {data.charts.length} datasets covering cost curves, upgrade ladders, spawn rates and drops.
 </p>
-
-<h2 class="mt-10 text-xl font-semibold">Browse What Exists</h2>
+<h2 class="mt-7 text-xl font-semibold">Chart catalog</h2>
+<label class="mt-3 block text-sm text-muted" for="chart-search">
+	Search by chart name, path or renderer key
+</label>
+<input
+	id="chart-search"
+	type="search"
+	bind:value={search}
+	placeholder="Max Costs"
+	class="mt-2 w-full rounded-md border border-line bg-bg px-3 py-2"
+/>
+<ul class="my-3 max-h-80 overflow-auto rounded-lg border border-line bg-panel">
+	{#each results as chart (chart.pathId)}
+		<li class="border-b border-line last:border-0">
+			{#if chart.rendererKey === 'uw-max-costs'}
+				<a class="block p-4" href={href('/docs/charts/max-costs/#costs')}>
+					<strong>{chart.title} →</strong>
+					<span class="mt-1 block text-sm text-fg">
+						Compare base and UW+ upgrade stones for every Ultimate Weapon.
+					</span>
+				</a>
+			{:else}
+				<div class="p-3">
+					{chart.title}<code class="mt-1 block text-sm break-all text-muted">
+						{chart.rendererKey}
+					</code>
+				</div>
+			{/if}
+		</li>
+	{:else}
+		<li class="p-3">No matching charts. Try a different name or renderer key.</li>
+	{/each}
+</ul>
+<h2 class="mt-10 text-xl font-semibold">Browse the registry</h2>
 <p class="mt-3 text-muted">
 	<code>SHARED_CHART_REGISTRY</code> lists every chart with a stable id, a title and a description.
 </p>
@@ -28,7 +69,7 @@ for (const chart of SHARED_CHART_REGISTRY) {
 // ultimate-weapons:death-wave:gold-bot-vs-death-wave-uptime
 //                                          — Golden Bot vs Death Wave Uptime
 
-console.log(SHARED_CHART_REGISTRY.length)   // 46`}
+console.log(SHARED_CHART_REGISTRY.length)   // ${data.charts.length}`}
 	/>
 </div>
 <p class="mt-3 text-muted">
@@ -59,16 +100,18 @@ console.log(dataset.rows[0])
 	/>
 </div>
 <p class="mt-3 text-muted">
-	Rows are keyed <code>c0</code>, <code>c1</code>, <code>c2</code> and so on, matching the order of
+	In this example rows are keyed <code>c0</code>, <code>c1</code>, <code>c2</code> and so on,
+	matching the order of
 	<code>columns</code>. Pair the two and a row prints itself.
 </p>
 
 <h3 class="mt-6 text-lg font-medium">The Arguments</h3>
 <p class="mt-2 text-muted">
 	Several charts share one renderer — the four bot charts are the same renderer with a different bot
-	— so the argument list picks which one you want. It takes the item's <strong>display name</strong
-	>, which is the last segment of the <code>pathId</code> in title case. Deriving it from the registry
-	means you never have to keep a second list.
+	— so the argument list picks which one you want. It takes the item's <strong>
+		display name
+	</strong>, which is the last segment of the <code>pathId</code> in title case. Deriving it from the
+	registry means you never have to keep a second list.
 </p>
 <div class="mt-4">
 	<CodeBlock
@@ -97,7 +140,7 @@ for (const chart of SHARED_CHART_REGISTRY) {
 
 <h2 class="mt-10 text-xl font-semibold">Render It As A Table</h2>
 <p class="mt-3 text-muted">
-	Because columns and rows line up by index, one loop renders any of the {sdkFacts.chartDatasets}.
+	Because columns and rows line up by index, one loop renders any of the {data.charts.length}.
 </p>
 <div class="mt-4">
 	<CodeBlock
@@ -168,14 +211,15 @@ console.log(toHtmlTable(dataset))`}
 
 <h2 class="mt-10 text-xl font-semibold">Every Renderer Key</h2>
 <p class="mt-3 text-muted">
-	<code>listChartRendererKeys</code> gives the twenty-seven distinct renderers behind the {sdkFacts.chartDatasets}
+	<code>listChartRendererKeys</code> gives the {data.renderers} distinct renderers behind the {data
+		.charts.length}
 	charts, and <code>findChartsByRendererKey</code> gives every chart that uses one.
 </p>
 <div class="mt-4">
 	<CodeBlock
 		code={`import { listChartRendererKeys, findChartsByRendererKey } from 'thetowersdk/charts'
 
-console.log(listChartRendererKeys().length)          // 27
+console.log(listChartRendererKeys().length)          // ${data.renderers}
 
 for (const chart of findChartsByRendererKey('bot-upgrades')) {
   console.log(chart.title)
