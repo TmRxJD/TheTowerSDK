@@ -64,6 +64,10 @@ export function formatModuleSaveEffectDisplayValue(
   tier: string,
   benefitValue: number,
 ): string | null {
+  // Current game assets store Damage / Meter as an additive multiplier.
+  // The historical reference chart uses a different percent convention; it
+  // must not replace the saved asset benefit (owner game reference, Dec 2026).
+  if (category === 'Cannon' && label === 'Damage / Meter') return Number.isFinite(benefitValue) ? (benefitValue >= 0 ? '+' : '') + Number(benefitValue.toPrecision(12)) + 'x' : null
   const definition = getCanonicalDefinition(category, label)
   if (!definition) return benefitValue ? formatBenefitFallback(benefitValue) : null
 

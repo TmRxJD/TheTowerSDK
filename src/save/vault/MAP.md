@@ -9,6 +9,6 @@ What a save says about vault.
 | `index.ts` | Vault node levels. | — |
 | `read.ts` | — | VAULT_SAVE_KEYS_KEY, VAULT_SAVE_TOTAL_KEYS_EARNED_KEY, VAULT_SAVE_POWER_LEVEL_KEY, VAULT_SAVE_POWER_MAX_LEVEL_KEY (+13 more) |
 | `types.ts` | The types `save/vault/` exports, in one place — so a neighbouring module finds the shape it needs here instead of declaring its own under a second name. | VaultNodeSaveRow, VaultSaveExtract, VaultV29LevelTarget, VaultV29ProgressExtract |
-| `v29-progress.ts` | v29 vault progress lives on `PlayerData.vault` (`VaultPlayerProgress`): | vaultV29RowKey, VAULT_V29_GROUP_UNLOCK_KEYS, buildVaultV29LevelKeyIndex, readVaultV29ProgressFromSaveRoot |
+| `v29-progress.ts` | v29 vault progress lives on `PlayerData.vault` (`VaultPlayerProgress`): | vaultV29RowKey, VAULT_V29_GROUP_UNLOCK_KEYS, buildVaultV29LevelKeyIndex, readUnpurchasedVaultV30Ids (+1 more) |
 
 [← src](../../MAP.md) · [← the package](../../../MAP.md)

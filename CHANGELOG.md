@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.14.4
+
+- Add build 1330 game-preview Workshop mechanics, including ordinary orb speed, knockback force, mine damage and account bonus readers.
+- Read complete indexed relic/theme bonuses and current bot and module save fields, preserving earlier chart and save support.
+
 ## 0.14.3
 
 - Add the Max Costs chart for all Ultimate Weapons. It lists each stat and separates base and UW+ upgrade stones from unlocks and labs.
