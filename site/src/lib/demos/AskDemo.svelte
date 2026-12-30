@@ -8,6 +8,7 @@
 	 * question and renders what comes back, formatted the way the tracker formats it.
 	 */
 	import { SHARED_CHART_REGISTRY } from 'thetowersdk/charts';
+	import { href } from '$lib/paths';
 	import { renderAssistantMarkdown } from '$lib/ui/assistant-markdown';
 
 	/*
@@ -188,7 +189,11 @@
 				<p class="text-sm text-accent">{failure}</p>
 			{/if}
 
-			{#if chart && !pending}
+			{#if chart?.rendererKey === 'uw-max-costs' && !pending}
+				<a class="text-accent underline" href={href('/docs/charts/max-costs/#costs')}
+					>{chart.title}</a
+				>
+			{:else if chart && !pending}
 				<figure class="rounded-md border border-line/70 bg-bg/40 p-3">
 					<figcaption class="mb-2 text-xs font-semibold tracking-wide text-accent uppercase">
 						{chart.title}
