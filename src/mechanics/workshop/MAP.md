@@ -12,6 +12,7 @@ Workshop upgrades: their stats, costs and the tables that describe them.
 | `index.ts` | How workshop stats behave: | — |
 | `lab-workshop-calculations.ts` | Lab workshop values for research-cost and enemy-stat calculations. | f32Pow, labWorkshopSlotFloat, labWorkshopDivisorS13, labWorkshopMetaSlots (+3 more) |
 | `lab-workshop-constants.ts` | The constants shared by the lab-workshop calculations: | LAB_WORKSHOP_SCALE, LAB_WORKSHOP_MAIN_LOOP_POW_EXP, LAB_WORKSHOP_FALLBACK_DIVISOR_S13, LAB_WORKSHOP_COIN_DISCOUNT_POW_EXP (+7 more) |
+| `native-preview-1330.ts` | — | build1330RendPreview, build1330ShockwaveSizePreview, build1330WallHealthPreview, build1330WallRebuildPreview (+15 more) |
 | `overcap.ts` | In-run workshop growth above level 6000 in the 29.1. | WORKSHOP_NORMAL_IN_RUN_CAP, workshopOvercapMultiplier, applyWorkshopOvercapMultiplier |
 | `stats.ts` | — | combineWorkshopPreviewStat, shockwaveFrequencyPreview |
 | `table-build.ts` | Builds workshop lab values keyed by research slug. | computeMainWorkshopLabFactor, mergeWorkshopLabLevels, buildWorkshopTableFloats, workshopTableFloatFromBuild |

@@ -6,6 +6,6 @@ Extractors over a decoded save.
 
 | File | Purpose | Exports |
 |---|---|---|
-| `index.ts` | Reading a player's save file. | — |
+| `index.ts` | Reading a player's save file. | readUnpurchasedVaultV30Ids |
 
 [← src](../MAP.md) · [← the package](../../MAP.md)

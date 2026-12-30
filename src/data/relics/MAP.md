@@ -6,6 +6,7 @@ Relics, their tiers, and the bonuses each grants.
 
 | File | Purpose | Exports |
 |---|---|---|
+| `benefits-1330.data.ts` | — | RELIC_BENEFITS_BUILD_1330 |
 | `data.ts` | Relics as data: | computeLabSpeedRelicBonusPercent, RELIC_UNLOCK_METHODS, RELIC_TOTALS_READ_FROM_WIKI_ON, RELIC_MISC_TOTALS (+5 more) |
 | `index.ts` | Relics, their tiers, and the bonuses each grants. | — |
 | `types.ts` | The types `data/relics/` exports, in one place — so a neighbouring module finds the shape it needs here instead of declaring its own under a second name. | RelicTemplate, RelicUnlockMethodKey, RelicUnlockMethodDefinition, RelicBonusTotalRow (+2 more) |

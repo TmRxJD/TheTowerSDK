@@ -7,6 +7,6 @@ What a save says about themes.
 | File | Purpose | Exports |
 |---|---|---|
 | `index.ts` | Which cosmetic themes have been collected. | — |
-| `read.ts` | — | readCollectedThemeNamesFromSaveRoot |
+| `read.ts` | — | readCollectedThemeNamesFromSaveRoot, readNativeThemeCoinMultiplierFromSaveRoot |
 
 [← src](../../MAP.md) · [← the package](../../../MAP.md)

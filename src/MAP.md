@@ -34,7 +34,7 @@ The package itself — everything that ships, and nothing that does not.
 | [`src/data/perks`](data/perks/MAP.md) | 3 | Perks, their tiers, and the ones that can be banned. |
 | [`src/data/player-stats`](data/player-stats/MAP.md) | 2 | Every field a save carries, by domain, and the recompute order. |
 | [`src/data/reference`](data/reference/MAP.md) | 5 | Small reference tables, and the schemas validating the public surface. |
-| [`src/data/relics`](data/relics/MAP.md) | 3 | Relics, their tiers, and the bonuses each grants. |
+| [`src/data/relics`](data/relics/MAP.md) | 4 | Relics, their tiers, and the bonuses each grants. |
 | [`src/data/themes`](data/themes/MAP.md) | 4 | Themes and the bonuses they carry. |
 | [`src/data/tiers`](data/tiers/MAP.md) | 4 | Tiers, and the campaign tiers that run alongside them. |
 | [`src/data/tournaments`](data/tournaments/MAP.md) | 3 | Tournament leagues, brackets, and the heat each tier carries. |
@@ -74,14 +74,14 @@ The package itself — everything that ships, and nothing that does not.
 | [`src/mechanics/vault`](mechanics/vault/MAP.md) | 4 | Source-qualified v29 Power Vault effect fractions, distinct from legacy identities and costs. |
 | [`src/mechanics/waves`](mechanics/waves/MAP.md) | 20 | Wave scaling and pacing — enemy counts, spawn rates and skips. |
 | [`src/mechanics/waves/reference`](mechanics/waves/reference/MAP.md) | 5 | Earlier public wave formulas, kept as the reference the current ones are checked against. |
-| [`src/mechanics/workshop`](mechanics/workshop/MAP.md) | 11 | Workshop upgrades: their stats, costs and the tables that describe them. |
+| [`src/mechanics/workshop`](mechanics/workshop/MAP.md) | 12 | Workshop upgrades: their stats, costs and the tables that describe them. |
 | [`src/node`](node/MAP.md) | 3 | Decoding playerInfo.dat in Node. |
 | [`src/node/nrbf`](node/nrbf/MAP.md) | 4 | The .NET Binary Format reader, ported to TypeScript. |
 | [`src/save`](save/MAP.md) | 1 | Extractors over a decoded save. |
 | [`src/save-decoder`](save-decoder/MAP.md) | 2 | The same save reader with no Node imports, for the browser. |
 | [`src/save/access`](save/access/MAP.md) | 4 | How you get at a save — typed reads and where the file lives. |
 | [`src/save/battle`](save/battle/MAP.md) | 7 | Battle reports and history as the save stores them. |
-| [`src/save/bots`](save/bots/MAP.md) | 3 | What a save says about bots. |
+| [`src/save/bots`](save/bots/MAP.md) | 4 | What a save says about bots. |
 | [`src/save/cards`](save/cards/MAP.md) | 3 | What a save says about cards. |
 | [`src/save/catalogs`](save/catalogs/MAP.md) | 11 | The index maps that turn a save’s numbers into named things. |
 | [`src/save/catalogs/vault`](save/catalogs/vault/MAP.md) | 4 | Which save slot each vault node reads, the corrections to that order, and how a mapping is chosen. |
