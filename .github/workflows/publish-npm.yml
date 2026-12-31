@@ -1,0 +1,129 @@
+name: Publish SDK to npm (trusted)
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Exact version at main HEAD (no automatic version bump)
+        required: true
+        type: string
+      ci_run_id:
+        description: Successful same-commit CI run with verified-sdk-package
+        required: true
+        type: string
+      publish:
+        description: Publish to npm (unchecked = validate and dry-run only)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-publish-thetowersdk
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      integrity: ${{ steps.pack.outputs.integrity }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - name: Verify release ref, package, and exact CI provenance
+        env:
+          VERSION: ${{ inputs.version }}
+          CI_RUN_ID: ${{ inputs.ci_run_id }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REPOSITORY" == TmRxJD/TheTowerSDK && "$GITHUB_REF" == refs/heads/main ]]
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ && "$CI_RUN_ID" =~ ^[0-9]+$ ]]
+          node -e 'const p=require("./package.json");if(p.name!=="thetowersdk"||p.version!==process.env.VERSION||p.repository?.url!=="git+https://github.com/TmRxJD/TheTowerSDK.git")process.exit(1)'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$CI_RUN_ID" > "$RUNNER_TEMP/ci-run.json"
+          node -e 'const r=require(process.env.RUNNER_TEMP+"/ci-run.json");if(r.head_sha!==process.env.GITHUB_SHA||r.head_branch!=="main"||r.path!==".github/workflows/ci.yml"||r.event!=="push"||r.conclusion!=="success"||r.head_repository?.full_name!==process.env.GITHUB_REPOSITORY)process.exit(1)'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.ci_run_id }}
+          name: verified-sdk-package
+          path: ${{ runner.temp }}/candidate
+      - name: Validate exact tested archive and dry-run
+        id: pack
+        env:
+          VERSION: ${{ inputs.version }}
+        working-directory: ${{ runner.temp }}/candidate
+        run: |
+          set -euo pipefail
+          artifact="thetowersdk-$VERSION.tgz"
+          test -f "$artifact"
+          [[ $(find . -maxdepth 1 -name '*.tgz' | wc -l) == 1 ]]
+          [[ $(wc -l < SHA256SUMS) == 1 ]]
+          [[ $(awk '{print $2}' SHA256SUMS) == "$artifact" ]]
+          sha256sum --check --strict SHA256SUMS
+          tar -xOf "$artifact" package/package.json > manifest.json
+          node -e 'const p=require("./manifest.json");if(p.name!=="thetowersdk"||p.version!==process.env.VERSION||p.repository?.url!=="git+https://github.com/TmRxJD/TheTowerSDK.git")process.exit(1);for(const [name,v] of Object.entries(p.dependencies||{}))if(name.startsWith("@tmrxjd/")||/^(file:|workspace:|link:)/.test(v))process.exit(1)'
+          integrity=$(node -e 'const fs=require("node:fs"),crypto=require("node:crypto");console.log("sha512-"+crypto.createHash("sha512").update(fs.readFileSync(process.argv[1])).digest("base64"))' "$artifact")
+          node -e 'const p=require("./pack.json")[0];if(p.name!=="thetowersdk"||p.version!==process.env.VERSION||p.integrity!==process.argv[1])process.exit(1)' "$integrity"
+          echo "integrity=$integrity" >> "$GITHUB_OUTPUT"
+          status=$(curl --silent --show-error --output existing.json --write-out '%{http_code}' "https://registry.npmjs.org/thetowersdk/$VERSION")
+          case "$status" in
+            404) npm publish "$artifact" --dry-run --ignore-scripts --access public --registry=https://registry.npmjs.org ;;
+            200) npm pack "$artifact" --dry-run --ignore-scripts --registry=https://registry.npmjs.org
+                 echo "Version already exists; validated archive only, no overwrite attempted." ;;
+            *) echo "Unexpected registry status $status"; exit 1 ;;
+          esac
+      - name: Preserve the approved archive for the publishing job
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: sdk-npm-candidate
+          path: ${{ runner.temp }}/candidate/thetowersdk-${{ inputs.version }}.tgz
+          if-no-files-found: error
+
+  publish:
+    if: inputs.publish == true
+    needs: verify
+    runs-on: ubuntu-latest
+    environment: npm-publish
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - run: npm install --global npm@11.15.0 --registry=https://registry.npmjs.org --no-audit --no-fund
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: sdk-npm-candidate
+          path: ${{ runner.temp }}/candidate
+      - name: Publish only the verified candidate using npm OIDC
+        working-directory: ${{ runner.temp }}/candidate
+        env:
+          VERSION: ${{ inputs.version }}
+          EXPECTED: ${{ needs.verify.outputs.integrity }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REPOSITORY" == TmRxJD/TheTowerSDK && "$GITHUB_REF" == refs/heads/main && "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          artifact="thetowersdk-$VERSION.tgz"
+          [[ $(node -e 'const fs=require("node:fs"),crypto=require("node:crypto");console.log("sha512-"+crypto.createHash("sha512").update(fs.readFileSync(process.argv[1])).digest("base64"))' "$artifact") == "$EXPECTED" ]]
+          if [[ -n "${NODE_AUTH_TOKEN:-}" || -n "${NPM_TOKEN:-}" ]]; then echo 'Unexpected npm credential'; exit 1; fi
+          status=$(curl --silent --show-error --output existing.json --write-out '%{http_code}' "https://registry.npmjs.org/thetowersdk/$VERSION")
+          case "$status" in
+            404) npm publish "$artifact" --ignore-scripts --access public --registry=https://registry.npmjs.org ;;
+            200) node -e 'if(require("./existing.json").dist?.integrity!==process.env.EXPECTED)process.exit(1)' ;;
+            *) echo "Unexpected registry status $status"; exit 1 ;;
+          esac
+          for attempt in 1 2 3 4 5; do
+            if node -e '(async()=>{const r=await fetch("https://registry.npmjs.org/thetowersdk/"+process.env.VERSION,{cache:"no-store"});if(!r.ok)throw Error();const p=await r.json();if(p.dist?.integrity!==process.env.EXPECTED)throw Error();const expected="https://registry.npmjs.org/thetowersdk/-/thetowersdk-"+process.env.VERSION+".tgz";if(p.dist.tarball!==expected)throw Error();const t=await fetch(expected,{cache:"no-store",redirect:"error"});if(!t.ok)throw Error();const h="sha512-"+require("node:crypto").createHash("sha512").update(Buffer.from(await t.arrayBuffer())).digest("base64");if(h!==process.env.EXPECTED)throw Error()})().catch(()=>process.exit(1))'; then exit 0; fi
+            sleep 3
+          done
+          echo "Registry readback did not match the exact approved bytes"; exit 1
