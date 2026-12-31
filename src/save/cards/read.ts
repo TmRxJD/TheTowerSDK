@@ -183,8 +183,30 @@ export function readCardsFromSaveRoot(root: Record<string, unknown> | null): Car
 
   const equippedCards = cards.filter(card => card.active && isTrackedCardSaveRow(card))
   const presetSlots: CardPresetSlotRow[] = []
-  const presetMatrix = root[CARDS_SAVE_SLOT_PRESET_INT_KEY]
-  const assignedMatrix = root[CARDS_SAVE_SLOT_PRESET_ASSIGNED_KEY] as unknown[] | undefined
+  const presetNames = readStringArray(root[CARDS_SAVE_PRESET_NAME_KEY])
+  let presetMatrix = root[CARDS_SAVE_SLOT_PRESET_INT_KEY]
+  let assignedMatrix = root[CARDS_SAVE_SLOT_PRESET_ASSIGNED_KEY] as unknown[] | undefined
+  // Official tool exports may flatten the rectangular [preset][slot] arrays
+  // in row-major order. The reported preset-name array establishes the row
+  // count, not slotsUnlocked (which excludes additional available slots).
+  // Require equal parallel arrays and an integral stride; never guess it.
+  if (Array.isArray(presetMatrix) && presetMatrix.length && !presetMatrix.some(Array.isArray)) {
+    const flat = presetMatrix
+    const flags = assignedMatrix
+    const count = presetNames.length
+    const valid = count > 0 && flat.length % count === 0
+      && Array.isArray(flags) && flags.length === flat.length
+      && flags.every(flag => typeof flag === 'boolean')
+      && flat.every((value,index) => flags[index] !== true || (typeof value === 'number' && Number.isInteger(value) && value >= 0))
+    if (valid) {
+      const stride = flat.length / count
+      presetMatrix = Array.from({ length: count }, (_, index) => flat.slice(index * stride, (index + 1) * stride))
+      assignedMatrix = Array.from({ length: count }, (_, index) => flags!.slice(index * stride, (index + 1) * stride))
+    } else {
+      warnings.push('Flat card preset arrays have inconsistent dimensions or assignment flags.')
+      presetMatrix = undefined
+    }
+  }
   if (Array.isArray(presetMatrix)) {
     for (let presetIndex = 0; presetIndex < presetMatrix.length; presetIndex += 1) {
       const row = presetMatrix[presetIndex]
@@ -209,7 +231,7 @@ export function readCardsFromSaveRoot(root: Record<string, unknown> | null): Car
     slotsUnlocked: coerceSaveNumber(root[CARDS_SAVE_SLOTS_UNLOCKED_KEY]),
     cardsBoughtTotal: coerceSaveNumber(root[CARDS_SAVE_BOUGHT_TOTAL_KEY]),
     currentPreset: coerceSaveNumber(root[CARDS_SAVE_CURRENT_PRESET_KEY]),
-    presetNames: readStringArray(root[CARDS_SAVE_PRESET_NAME_KEY]),
+    presetNames,
     cards,
     equippedCards,
     presetSlots,
