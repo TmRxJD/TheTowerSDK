@@ -1204,6 +1204,26 @@ authoring monorepo but 404s in the published repo, and it has found live ones.
 
 ---
 
+## Publishing A Release
+
+Releases use the manually dispatched **Publish SDK to npm (trusted)** GitHub Actions workflow
+in `TmRxJD/TheTowerSDK`. A normal push builds and checks the SDK; it does not publish a version.
+The release must use `main`, the exact version already recorded in `package.json`, and a successful
+same-commit CI run. The workflow consumes that run's verified package archive and checks its
+integrity before publishing the same bytes. It never bumps the version or rebuilds the archive.
+
+Leave **Publish to npm** unchecked to validate the candidate without publishing. Deliberate
+publication uses the `npm-publish` environment and GitHub's short-lived OIDC identity, not a stored
+npm write token. The npm trusted publisher must bind this repository,
+`publish-npm.yml`, and that environment. Configure only the approved direct and staged publication permissions; any npm CLI trust
+configuration must explicitly include `--allow-publish --allow-stage-publish`. Do not grant
+dist-tag administration. A no-publish validation run does
+not prove that the npm trust binding is active.
+
+After publication, the workflow checks the public registry metadata and downloaded archive
+against the verified candidate's integrity. If npm accepts a publish but registry propagation is
+still pending, check the existing version again; do not create another version or republish it.
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Especially useful: extractors for save fields not yet
